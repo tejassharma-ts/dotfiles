@@ -123,7 +123,7 @@
       "^(?:google-chrome|chromium|brave-browser|vivaldi[^|]*)\\|(.*)$": "<span foreground='#d79921'>[www]</span> $1",
       "^(?:code|code-oss|cursor|antigravity)\\|(.*?)(?: - (Visual Studio Code|Cursor|Antigravity))?$": "<span foreground='#458588'>&lt;/&gt;</span> $1",
       "^(?:dev\\.zed\\.zed|zed|lite-xl|helix)\\|(.*)$": "<span foreground='#458588'>&lt;/&gt;</span> $1",
-      "^(?:spotify)\\|(.*)$": "<span foreground='#98971a'>[~]</span> $1",
+      "^(?:ytm-rs)\\|(.*)$": "<span foreground='#98971a'>[~]</span> $1",
       "^(?:mpv)\\|(.*?)(?: - mpv)?$": "<span foreground='#b16286'>[mpv]</span> $1",
       "^(?:vlc)\\|(.*?)(?: - VLC media player)?$": "<span foreground='#d65d0e'>[vlc]</span> $1",
       "^(?:com\\.obsproject\\.studio|obs)\\|(.*)$": "<span foreground='#d5c4a1'>[obs]</span> $1",
@@ -143,7 +143,7 @@
       "^(?:imv|qview|com\\.interversehq\\.qview|swayimg)\\|(.*)$": "<span foreground='#d79921'>[img]</span> $1",
       "^(?:nwg-look)\\|(.*)$": "<span foreground='#d5c4a1'>[cfg]</span> $1",
       "^\\|(.+)$": "<span foreground='#928374'>[x11]</span> $1",
-      "^(?!(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty|helium[^|]*|firefox|zen[^|]*|google-chrome|chromium|brave-browser|vivaldi[^|]*|code|code-oss|cursor|antigravity|dev\\.zed\\.zed|zed|lite-xl|helix|spotify|mpv|vlc|com\\.obsproject\\.studio|obs|discord|vesktop|ferdium|org\\.kde\\.okular|okular|libreoffice[^|]*|onlyoffice[^|]*|desktopeditors|postman|mongodb compass|mongodb-compass|caido|thunar|org\\.kde\\.dolphin|org\\.qbittorrent\\.qbittorrent|qbittorrent|keepassxc|org\\.keepassxc\\.keepassxc|keepass|org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch|blueman-manager|\\.blueman-manager-wrapped|github desktop|github-desktop|packettracer[^|]*|cisco[^|]*|imv|qview|com\\.interversehq\\.qview|swayimg|nwg-look)\\|)([^|]+)\\|(.*)$": "<span foreground='#928374'>[$1]</span> $2"
+      "^(?!(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty|helium[^|]*|firefox|zen[^|]*|google-chrome|chromium|brave-browser|vivaldi[^|]*|code|code-oss|cursor|antigravity|dev\\.zed\\.zed|zed|lite-xl|helix|ytm-rs|mpv|vlc|com\\.obsproject\\.studio|obs|discord|vesktop|ferdium|org\\.kde\\.okular|okular|libreoffice[^|]*|onlyoffice[^|]*|desktopeditors|postman|mongodb compass|mongodb-compass|caido|thunar|org\\.kde\\.dolphin|org\\.qbittorrent\\.qbittorrent|qbittorrent|keepassxc|org\\.keepassxc\\.keepassxc|keepass|org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch|blueman-manager|\\.blueman-manager-wrapped|github desktop|github-desktop|packettracer[^|]*|cisco[^|]*|imv|qview|com\\.interversehq\\.qview|swayimg|nwg-look)\\|)([^|]+)\\|(.*)$": "<span foreground='#928374'>[$1]</span> $2"
     }
   },
 
@@ -321,7 +321,7 @@
 
     "player-icons": {
       "default": "󰝚 ",
-      "spotify": "<span foreground='#98971a'>󰓇 </span>",
+      "ytm-rs": "<span foreground='#98971a'>󰓇 </span>",
       "firefox": "<span foreground='#cc241d'>󰗃 </span>"
     },
     "status-icons": {
@@ -333,11 +333,11 @@
     "min-length": 5,
     "max-length": 35,
 
-    "on-click": "playerctl --player=spotify,%any play-pause",
-    "on-click-right": "playerctl --player=spotify,%any next",
-    "on-click-middle": "playerctl --player=spotify,%any previous",
-    "on-scroll-up": "playerctl --player=spotify,%any position 5+",
-    "on-scroll-down": "playerctl --player=spotify,%any position 5-"
+    "on-click": "playerctl --player=ytm-rs,mpv,%any play-pause",
+    "on-click-right": "playerctl --player=ytm-rs,mpv,%any next",
+    "on-click-middle": "playerctl --player=ytm-rs,mpv,%any previous",
+    "on-scroll-up": "playerctl --player=ytm-rs,mpv,%any position 5+",
+    "on-scroll-down": "playerctl --player=ytm-rs,mpv,%any position 5-"
   },
 
   "custom/media-prev": {
@@ -345,7 +345,7 @@
     "exec": "echo 󰒮",
     "exec-if": "playerctl status",
     "interval": 2,
-    "on-click": "playerctl --player=spotify,%any previous",
+    "on-click": "playerctl --player=ytm-rs,mpv,%any previous",
     "tooltip-format": "Previous track"
   },
 
@@ -354,7 +354,7 @@
     "exec": "echo 󰒭",
     "exec-if": "playerctl status",
     "interval": 2,
-    "on-click": "playerctl --player=spotify,%any next",
+    "on-click": "playerctl --player=ytm-rs,mpv,%any next",
     "tooltip-format": "Next track"
   },
 

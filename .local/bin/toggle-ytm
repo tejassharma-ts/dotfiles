@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Workspace number for the music player (ytm-rs)
+music_workspace_num=11
+
+# Get current focused workspace number
+current_ws=$(swaymsg -t get_workspaces | jq '.[] | select(.focused==true).num')
+
+run_music() {
+    # Launch ytm-rs if not already running
+    if ! pgrep -x ytm-rs >/dev/null; then
+        ytm-rs &
+    fi
+}
+
+# If already on the music workspace, go back to previous
+if [ "$current_ws" -eq "$music_workspace_num" ]; then
+    swaymsg workspace back_and_forth
+else
+    # Switch to the music workspace
+    swaymsg workspace number $music_workspace_num
+    run_music
+fi

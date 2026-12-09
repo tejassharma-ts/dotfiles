@@ -144,10 +144,8 @@
 
       // ──────────────────────────────────────────────────────────── media ───
 
-      "(.*)Spotify": 
-        "<span foreground='#40a02b'> </span> Spotify",
-      "(.*)Spotify Premium": 
-        "<span foreground='#40a02b'> </span> Spotify Premium",
+      "(.*)ytm-rs": 
+        "<span foreground='#40a02b'> </span> ytm-rs",
 
       "OBS(.*)": 
         "<span foreground='#6c6f85'>󰻃 </span> OBS Studio",
@@ -353,7 +351,7 @@
 
     "player-icons": {
       "default": "󰝚 ",
-      "spotify": "<span foreground='#40a02b'>󰓇 </span>",
+      "ytm-rs": "<span foreground='#40a02b'>󰓇 </span>",
       "firefox": "<span foreground='#d20f39'>󰗃 </span>"
     },
     "status-icons": {

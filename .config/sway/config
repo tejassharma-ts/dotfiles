@@ -6,7 +6,9 @@ set $right l
 set $term kitty
 set $menu rofi -show drun
 
-output * bg  ./bg.png fill
+# Wallpaper is set by waytrogen (see `exec waytrogen --restore` near the end).
+# sway's own bg would start a second swaybg on every reload and cover it.
+# output * bg  ./bg.png fill
 output eDP-1 resolution 3072x1920@120Hz
 
 input type:touchpad {
@@ -32,6 +34,9 @@ bindsym $mod+w kill
 
 # Start your launcher
 bindsym $mod+m exec $menu
+# Super+Shift+W: wallpaper picker (waytrogen, wallpapers in ~/walls)
+bindsym $mod+Shift+w exec waytrogen
+for_window [title="^Waytrogen - Iced$"] floating enable, resize set 1100 700
 
 # Drag floating windows by holding down $mod and left mouse button.
 # Resize them with right mouse button + $mod.
@@ -117,7 +122,7 @@ exec_always ~/.config/sway/scripts/zen-mode-listener
 bindsym $mod+tab workspace back_and_forth
 bindsym $mod+q exec ~/.config/waybar/scripts/power-menu.sh
 bindsym --locked XF86Explorer exec thunar
-bindsym $mod+s exec toggle-spotify
+bindsym $mod+s exec toggle-ytm
 bindsym $mod+space exec "dunstctl close"
 # bindsym $mod+Shift+space exec "dunstctl close-all"
 bindsym $mod+Shift+grave exec "dunstctl history-pop"
@@ -214,12 +219,14 @@ font pango:Comic Mono 11
 
 include /etc/sway/config.d/*
 
-for_window [app_id="^(?i)spotify$"] move container to workspace 11
-for_window [class="^Spotify$"] move container to workspace 11
+for_window [app_id="^(?i)ytm-rs$"] move container to workspace 11
+for_window [class="^(?i)ytm-rs$"] move container to workspace 11
 
 bindsym $mod+Shift+Space floating toggle
 
 exec_always swww-daemon &
+# Put back the wallpaper last chosen in waytrogen (saved when its window is closed)
+exec waytrogen --restore
 
 # Clipboard history (cliphist): record text and images
 exec wl-paste --type text --watch cliphist store

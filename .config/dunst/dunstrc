@@ -91,7 +91,7 @@
   set_stack_tag = "brightness"
 
 [music]
-  desktop_entry = "spotify"
+  appname = "ytm-rs"
   history_ignore = yes
   set_stack_tag = "music"
 # vim: ft=cfg

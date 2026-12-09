@@ -53,3 +53,6 @@ nvm() {
 
 # man pages: open in neovim for syntax highlighting
 export MANPAGER="nvim +Man!"
+
+# trovedev (added by the trovedev installer)
+. "/home/verissimus/.trovedev/env"
