@@ -34,15 +34,15 @@ get_cpu_temperature() {
 get_temperature_icon() {
   temp_value=$1
   if [ "$temp_value" = "--" ]; then
-    icon="<span color='#928374' letter_spacing='768'></span>"   # unknown
+    icon="<span color='#6e6a86' letter_spacing='768'></span>"   # unknown
   elif [ "$temp_value" -ge 80 ]; then
-    icon="<span color='#ea6962' letter_spacing='768'></span>"   # hot
+    icon="<span color='#eb6f92' letter_spacing='768'></span>"   # hot
   elif [ "$temp_value" -ge 70 ]; then
-    icon="<span color='#e78a4e' letter_spacing='768'></span>"   # warm
+    icon="<span color='#ebbcba' letter_spacing='768'></span>"   # warm
   elif [ "$temp_value" -ge 60 ]; then
-    icon="<span color='#d8a657' letter_spacing='768'></span>"   # normal
+    icon="<span color='#f6c177' letter_spacing='768'></span>"   # normal
   else
-    icon="<span color='#a9b665' letter_spacing='768'></span>"   # cool
+    icon="<span color='#9ccfd8' letter_spacing='768'></span>"   # cool
   fi
   echo "$icon"
 }
@@ -55,7 +55,7 @@ thermo_icon=$(get_temperature_icon "$temp")
 
 # high temp warning
 if [ "$temp" == "--" ] || [ "$temp" -ge 80 ]; then
-  text_output="${thermo_icon} <span color='#ea6962'>${temp}°C</span>"
+  text_output="${thermo_icon} <span color='#eb6f92'>${temp}°C</span>"
 else
   text_output="${thermo_icon} ${temp}°C"
 fi

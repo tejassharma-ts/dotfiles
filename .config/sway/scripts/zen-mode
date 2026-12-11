@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Usage: zen-mode [on|off]  (no arg = toggle) for the current workspace: remove gaps + borders on every window.
 # Waybar lives on the bottom layer behind windows, reserved by `gaps top`.
-# With the top gap at 0 the window covers the bar, so it's hidden per-workspace
-# with no flicker on workspace switch.
+# Zen also hides waybar (sway bar mode invisible); zen-mode-listener shows/hides
+# it again when you switch between zen and normal workspaces.
 # zen-mode-listener keeps borders off for windows opened/moved into a zen workspace.
 BAR_H=31
 INNER=10
+BAR_ID=$(swaymsg -t get_bar_config | jq -r '.[0]')  # waybar follows this bar's mode (ipc: true)
 dir="${XDG_RUNTIME_DIR:-/tmp}/sway-zen"
 mkdir -p "$dir"
 
@@ -28,8 +29,8 @@ fi
 
 if [ "$mode" = off ]; then
     rm -f "$f"
-    swaymsg -q "gaps inner current set $INNER; gaps top current set $BAR_H; $(border_cmds 'pixel 1' none)"
+    swaymsg -q "gaps inner current set $INNER; gaps top current set $BAR_H; $(border_cmds 'pixel 1' none) bar $BAR_ID mode dock"
 else
     touch "$f"
-    swaymsg -q "gaps inner current set 0; gaps top current set 0; $(border_cmds none none)"
+    swaymsg -q "gaps inner current set 0; gaps top current set 0; $(border_cmds none none) bar $BAR_ID mode invisible"
 fi

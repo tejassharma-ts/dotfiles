@@ -60,7 +60,7 @@
 #   a modern high-speed standard.
 
 if ! command -v nmcli &>/dev/null; then
-  echo "{\"text\": \"<span color='#ea6962'>󰤫</span>\", \"tooltip\": \"nmcli utility is missing\"}"
+  echo "{\"text\": \"<span color='#eb6f92'>󰤫</span>\", \"tooltip\": \"nmcli utility is missing\"}"
   exit 1
 fi
 
@@ -68,7 +68,7 @@ fi
 wifi_status=$(nmcli radio wifi)
 
 if [ "$wifi_status" = "disabled" ]; then
-  echo "{\"text\": \"<span color='#928374'>󰖪</span>\", \"tooltip\": \"Wi-Fi Disabled\"}"
+  echo "{\"text\": \"<span color='#6e6a86'>󰖪</span>\", \"tooltip\": \"Wi-Fi Disabled\"}"
   exit 0
 fi
 
@@ -163,15 +163,15 @@ fi
 # Determine Wi-Fi icon: arcs, colored by signal strength (Gruvbox)
 outline="󰖩"   # nf-md-wifi (arcs)
 if [ "$signal" -ge 80 ]; then
-  icon="<span color='#a9b665'>${outline}</span>"       # Strong: green
+  icon="<span color='#9ccfd8'>${outline}</span>"       # Strong: green
 elif [ "$signal" -ge 60 ]; then
-  icon="<span color='#a9b665'>${outline}</span>"       # Good: green
+  icon="<span color='#9ccfd8'>${outline}</span>"       # Good: green
 elif [ "$signal" -ge 40 ]; then
-  icon="<span color='#d8a657'>${outline}</span>"       # Weak: yellow
+  icon="<span color='#f6c177'>${outline}</span>"       # Weak: yellow
 elif [ "$signal" -ge 20 ]; then
-  icon="<span color='#e78a4e'>${outline}</span>"       # Very weak: orange
+  icon="<span color='#ebbcba'>${outline}</span>"       # Very weak: orange
 else
-  icon="<span color='#ea6962'>󰖪</span>"                # No signal: red, crossed
+  icon="<span color='#eb6f92'>󰖪</span>"                # No signal: red, crossed
 fi
 
 # Module and tooltip

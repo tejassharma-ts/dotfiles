@@ -57,7 +57,7 @@ window {
   width:                  560px;
   border:                 1px;
   border-radius: 0;
-  border-color:           @gray;   /* #928374 */
+  border-color:           @red;   /* #eb6f92 love */
   background-color:       @main-bg;
   padding:                8px;
 }

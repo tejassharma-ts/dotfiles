@@ -42,9 +42,9 @@ esac
 
 p=$(current)
 case $p in
-  performance) icon="<span color='#e78a4e'></span>"; label="Performance" ;;
-  power-saver) icon="<span color='#a9b665'></span>"; label="Power Saver" ;;
-  *)           icon="<span color='#7daea3'></span>"; label="Balanced" ;;
+  performance) icon="<span color='#ebbcba'></span>"; label="Performance" ;;
+  power-saver) icon="<span color='#9ccfd8'></span>"; label="Power Saver" ;;
+  *)           icon="<span color='#c4a7e7'></span>"; label="Balanced" ;;
 esac
 
 acpi=$(cat /sys/firmware/acpi/platform_profile 2>/dev/null)

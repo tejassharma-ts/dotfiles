@@ -21,7 +21,7 @@
     horizontal_padding = 5
     text_icon_padding = 25
     frame_width = 1
-    frame_color = "#d8a657"
+    frame_color = "#eb6f92"
     gap_size = 20
     separator_color = frame
     sort = yes
@@ -63,26 +63,26 @@
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#282828"
-    foreground = "#ddc7a1"
-    frame_color = "#928374"
-    highlight = "#89b482"
+    background = "#1f1d2e"
+    foreground = "#e0def4"
+    frame_color = "#6e6a86"
+    highlight = "#c4a7e7"
     timeout = 10
     # Icon for notifications with low urgency, uncomment to enable
     #default_icon = /path/to/icon
 
 [urgency_normal]
-    background = "#282828"
-    foreground = "#ddc7a1"
-    highlight = "#d8a657"
+    background = "#1f1d2e"
+    foreground = "#e0def4"
+    highlight = "#f6c177"
     timeout = 10
     # Icon for notifications with normal urgency, uncomment to enable
     #default_icon = /path/to/icon
 
 [urgency_critical]
-    background = "#282828"
-    foreground = "#ddc7a1"
-    frame_color = "#ea6962"
+    background = "#1f1d2e"
+    foreground = "#e0def4"
+    frame_color = "#eb6f92"
     timeout = 0
 
 [brightness]

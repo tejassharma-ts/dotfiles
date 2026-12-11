@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Keep borders off for windows that appear in (or move into) a zen workspace,
 # and restore them for windows moved out of one.
+# When the focused workspace is left empty (last window closed or moved away),
+# reset it: zen mode off and layout back to the default split, so the next
+# window doesn't open zen/tabbed/stacked.
+# Also hides waybar while the focused workspace is in zen mode.
 dir="${XDG_RUNTIME_DIR:-/tmp}/sway-zen"
 pidfile="${XDG_RUNTIME_DIR:-/tmp}/sway-zen-listener.pid"
+zen_mode="$HOME/.config/sway/scripts/zen-mode"
 
 # exec_always runs this on every reload: replace the previous instance.
 if [ -f "$pidfile" ]; then
@@ -12,9 +17,51 @@ if [ -f "$pidfile" ]; then
 fi
 echo $$ > "$pidfile"
 
-swaymsg -m -t subscribe '["window"]' | jq --unbuffered -r '
-    select(.change == "new" or .change == "move") | "\(.change) \(.container.id) \(.container.type)"
+reset_if_empty() {
+    local ws count existing f
+    ws=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused) | .name')
+    count=$(swaymsg -t get_tree | jq --arg ws "$ws" '
+        [.. | objects | select(.type == "workspace" and .name == $ws)
+         | (.nodes, .floating_nodes) | .. | objects | select(.pid? != null)] | length')
+    if [ "$count" = 0 ]; then
+        [ -f "$dir/${ws//\//_}" ] && "$zen_mode" off
+        swaymsg -q "layout splith"
+    fi
+    # Empty unfocused workspaces are destroyed by sway; forget their zen state
+    # so a new workspace with the same name doesn't start in zen mode.
+    existing=$(swaymsg -t get_workspaces | jq -r '.[].name' | sed 's|/|_|g')
+    for f in "$dir"/*; do
+        [ -e "$f" ] || continue
+        grep -qxF "$(basename "$f")" <<<"$existing" || rm -f "$f"
+    done
+}
+
+# Hide waybar on zen workspaces, show it on normal ones (zen-mode sets this too).
+sync_bar() {
+    local ws bar mode=dock
+    ws=$(swaymsg -t get_workspaces | jq -r '.[] | select(.focused) | .name')
+    [ -f "$dir/${ws//\//_}" ] && mode=invisible
+    bar=$(swaymsg -t get_bar_config | jq -r '.[0]')
+    swaymsg -q "bar $bar mode $mode"
+}
+sync_bar
+
+swaymsg -m -t subscribe '["window", "workspace"]' | jq --unbuffered -r '
+    if .container then
+        select(.change == "new" or .change == "move" or .change == "close")
+        | "\(.change) \(.container.id) \(.container.type)"
+    else
+        select(.change == "focus") | "ws-focus - -"
+    end
 ' | while read -r change id type; do
+    if [ "$change" = "ws-focus" ]; then
+        sync_bar
+        continue
+    fi
+    if [ "$change" = "close" ]; then
+        reset_if_empty
+        continue
+    fi
     ws=$(swaymsg -t get_tree | jq -r --argjson id "$id" '
         .. | objects | select(.type == "workspace")
         | select([.. | objects | .id] | index($id)) | .name' | tail -n1)
@@ -28,4 +75,6 @@ swaymsg -m -t subscribe '["window"]' | jq --unbuffered -r '
             swaymsg -q "[con_id=$id] border pixel 1"
         fi
     fi
+    # Moving the last window off the focused workspace also leaves it empty.
+    [ "$change" = "move" ] && reset_if_empty
 done

@@ -7,7 +7,13 @@
   "reload_style_on_change": true,
   "gtk-layer-shell": true,
   "bar_id": "bar-0",
-  "ipc": false,
+  // ipc: sway controls visibility (`swaymsg bar bar-0 mode invisible|dock`);
+  // zen mode uses it to hide the bar. "dock" is redefined to keep this bar's
+  // normal behavior (behind windows, no reserved space; sway's `gaps top` does that).
+  "ipc": true,
+  "modes": {
+    "dock": { "layer": "bottom", "exclusive": false, "passthrough": false, "visible": true }
+  },
   // ──────────────────────────────────────────────────────────┤ positions ├───
 
   "modules-left": [
@@ -115,35 +121,35 @@
 
     // each input matches exactly ONE rule (waybar applies every matching rule)
     "rewrite": {
-      "^\\|?$": "<span foreground='#458588'>[wm]</span> Sway",
-      "^(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty)\\|(.*)$": "<span foreground='#d79921'>&gt;_</span> $1",
-      "^(?:helium[^|]*)\\|(.*?)(?: - Helium)?$": "<span foreground='#458588'>[www]</span> $1",
-      "^(?:firefox)\\|(.*?)(?: — Mozilla Firefox)?$": "<span foreground='#cc241d'>[ff]</span> $1",
-      "^(?:zen[^|]*)\\|(.*?)(?: — Zen Browser)?$": "<span foreground='#d65d0e'>[zn]</span> $1",
-      "^(?:google-chrome|chromium|brave-browser|vivaldi[^|]*)\\|(.*)$": "<span foreground='#d79921'>[www]</span> $1",
-      "^(?:code|code-oss|cursor|antigravity)\\|(.*?)(?: - (Visual Studio Code|Cursor|Antigravity))?$": "<span foreground='#458588'>&lt;/&gt;</span> $1",
-      "^(?:dev\\.zed\\.zed|zed|lite-xl|helix)\\|(.*)$": "<span foreground='#458588'>&lt;/&gt;</span> $1",
-      "^(?:ytm-rs)\\|(.*)$": "<span foreground='#98971a'>[~]</span> $1",
-      "^(?:mpv)\\|(.*?)(?: - mpv)?$": "<span foreground='#b16286'>[mpv]</span> $1",
-      "^(?:vlc)\\|(.*?)(?: - VLC media player)?$": "<span foreground='#d65d0e'>[vlc]</span> $1",
-      "^(?:com\\.obsproject\\.studio|obs)\\|(.*)$": "<span foreground='#d5c4a1'>[obs]</span> $1",
-      "^(?:discord|vesktop|ferdium)\\|(.*)$": "<span foreground='#458588'>[dc]</span> $1",
-      "^(?:org\\.kde\\.okular|okular)\\|(.*)$": "<span foreground='#cc241d'>[pdf]</span> $1",
-      "^(?:libreoffice[^|]*|onlyoffice[^|]*|desktopeditors)\\|(.*)$": "<span foreground='#458588'>[doc]</span> $1",
-      "^(?:postman)\\|(.*)$": "<span foreground='#d65d0e'>[api]</span> $1",
-      "^(?:mongodb compass|mongodb-compass)\\|(.*)$": "<span foreground='#98971a'>[db]</span> $1",
-      "^(?:caido)\\|(.*)$": "<span foreground='#b16286'>[sec]</span> $1",
-      "^(?:thunar|org\\.kde\\.dolphin)\\|(.*)$": "<span foreground='#d79921'>[fm]</span> $1",
-      "^(?:org\\.qbittorrent\\.qbittorrent|qbittorrent)\\|(.*)$": "<span foreground='#98971a'>[qb]</span> $1",
-      "^(?:keepassxc|org\\.keepassxc\\.keepassxc|keepass)\\|(.*)$": "<span foreground='#98971a'>[pw]</span> $1",
-      "^(?:org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch)\\|(.*)$": "<span foreground='#89b482'>[snd]</span> $1",
-      "^(?:blueman-manager|\\.blueman-manager-wrapped)\\|(.*)$": "<span foreground='#7daea3'>[bt]</span> $1",
-      "^(?:github desktop|github-desktop)\\|(.*)$": "<span foreground='#d5c4a1'>[git]</span> $1",
-      "^(?:packettracer[^|]*|cisco[^|]*)\\|(.*)$": "<span foreground='#7daea3'>[net]</span> $1",
-      "^(?:imv|qview|com\\.interversehq\\.qview|swayimg)\\|(.*)$": "<span foreground='#d79921'>[img]</span> $1",
-      "^(?:nwg-look)\\|(.*)$": "<span foreground='#d5c4a1'>[cfg]</span> $1",
-      "^\\|(.+)$": "<span foreground='#928374'>[x11]</span> $1",
-      "^(?!(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty|helium[^|]*|firefox|zen[^|]*|google-chrome|chromium|brave-browser|vivaldi[^|]*|code|code-oss|cursor|antigravity|dev\\.zed\\.zed|zed|lite-xl|helix|ytm-rs|mpv|vlc|com\\.obsproject\\.studio|obs|discord|vesktop|ferdium|org\\.kde\\.okular|okular|libreoffice[^|]*|onlyoffice[^|]*|desktopeditors|postman|mongodb compass|mongodb-compass|caido|thunar|org\\.kde\\.dolphin|org\\.qbittorrent\\.qbittorrent|qbittorrent|keepassxc|org\\.keepassxc\\.keepassxc|keepass|org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch|blueman-manager|\\.blueman-manager-wrapped|github desktop|github-desktop|packettracer[^|]*|cisco[^|]*|imv|qview|com\\.interversehq\\.qview|swayimg|nwg-look)\\|)([^|]+)\\|(.*)$": "<span foreground='#928374'>[$1]</span> $2"
+      "^\\|?$": "<span foreground='#31748f'>[wm]</span> Sway",
+      "^(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty)\\|(.*)$": "<span foreground='#f6c177'>&gt;_</span> $1",
+      "^(?:helium[^|]*)\\|(.*?)(?: - Helium)?$": "<span foreground='#31748f'>[www]</span> $1",
+      "^(?:firefox)\\|(.*?)(?: — Mozilla Firefox)?$": "<span foreground='#eb6f92'>[ff]</span> $1",
+      "^(?:zen[^|]*)\\|(.*?)(?: — Zen Browser)?$": "<span foreground='#ebbcba'>[zn]</span> $1",
+      "^(?:google-chrome|chromium|brave-browser|vivaldi[^|]*)\\|(.*)$": "<span foreground='#f6c177'>[www]</span> $1",
+      "^(?:code|code-oss|cursor|antigravity)\\|(.*?)(?: - (Visual Studio Code|Cursor|Antigravity))?$": "<span foreground='#31748f'>&lt;/&gt;</span> $1",
+      "^(?:dev\\.zed\\.zed|zed|lite-xl|helix)\\|(.*)$": "<span foreground='#31748f'>&lt;/&gt;</span> $1",
+      "^(?:ytm-rs)\\|(.*)$": "<span foreground='#9ccfd8'>[~]</span> $1",
+      "^(?:mpv)\\|(.*?)(?: - mpv)?$": "<span foreground='#c4a7e7'>[mpv]</span> $1",
+      "^(?:vlc)\\|(.*?)(?: - VLC media player)?$": "<span foreground='#ebbcba'>[vlc]</span> $1",
+      "^(?:com\\.obsproject\\.studio|obs)\\|(.*)$": "<span foreground='#e0def4'>[obs]</span> $1",
+      "^(?:discord|vesktop|ferdium)\\|(.*)$": "<span foreground='#31748f'>[dc]</span> $1",
+      "^(?:org\\.kde\\.okular|okular)\\|(.*)$": "<span foreground='#eb6f92'>[pdf]</span> $1",
+      "^(?:libreoffice[^|]*|onlyoffice[^|]*|desktopeditors)\\|(.*)$": "<span foreground='#31748f'>[doc]</span> $1",
+      "^(?:postman)\\|(.*)$": "<span foreground='#ebbcba'>[api]</span> $1",
+      "^(?:mongodb compass|mongodb-compass)\\|(.*)$": "<span foreground='#9ccfd8'>[db]</span> $1",
+      "^(?:caido)\\|(.*)$": "<span foreground='#c4a7e7'>[sec]</span> $1",
+      "^(?:thunar|org\\.kde\\.dolphin)\\|(.*)$": "<span foreground='#f6c177'>[fm]</span> $1",
+      "^(?:org\\.qbittorrent\\.qbittorrent|qbittorrent)\\|(.*)$": "<span foreground='#9ccfd8'>[qb]</span> $1",
+      "^(?:keepassxc|org\\.keepassxc\\.keepassxc|keepass)\\|(.*)$": "<span foreground='#9ccfd8'>[pw]</span> $1",
+      "^(?:org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch)\\|(.*)$": "<span foreground='#c4a7e7'>[snd]</span> $1",
+      "^(?:blueman-manager|\\.blueman-manager-wrapped)\\|(.*)$": "<span foreground='#c4a7e7'>[bt]</span> $1",
+      "^(?:github desktop|github-desktop)\\|(.*)$": "<span foreground='#e0def4'>[git]</span> $1",
+      "^(?:packettracer[^|]*|cisco[^|]*)\\|(.*)$": "<span foreground='#c4a7e7'>[net]</span> $1",
+      "^(?:imv|qview|com\\.interversehq\\.qview|swayimg)\\|(.*)$": "<span foreground='#f6c177'>[img]</span> $1",
+      "^(?:nwg-look)\\|(.*)$": "<span foreground='#e0def4'>[cfg]</span> $1",
+      "^\\|(.+)$": "<span foreground='#6e6a86'>[x11]</span> $1",
+      "^(?!(?:kitty|alacritty|foot|org\\.wezfurlong\\.wezterm|ghostty|helium[^|]*|firefox|zen[^|]*|google-chrome|chromium|brave-browser|vivaldi[^|]*|code|code-oss|cursor|antigravity|dev\\.zed\\.zed|zed|lite-xl|helix|ytm-rs|mpv|vlc|com\\.obsproject\\.studio|obs|discord|vesktop|ferdium|org\\.kde\\.okular|okular|libreoffice[^|]*|onlyoffice[^|]*|desktopeditors|postman|mongodb compass|mongodb-compass|caido|thunar|org\\.kde\\.dolphin|org\\.qbittorrent\\.qbittorrent|qbittorrent|keepassxc|org\\.keepassxc\\.keepassxc|keepass|org\\.pulseaudio\\.pavucontrol|pavucontrol|noisetorch|blueman-manager|\\.blueman-manager-wrapped|github desktop|github-desktop|packettracer[^|]*|cisco[^|]*|imv|qview|com\\.interversehq\\.qview|swayimg|nwg-look)\\|)([^|]+)\\|(.*)$": "<span foreground='#6e6a86'>[$1]</span> $2"
     }
   },
 
@@ -166,9 +172,9 @@
       "critical": 90
     },
 
-    "format": "<span color='#a9b665' rise='-1024'></span> {percentage}%",
-    "format-warning": "<span color='#e78a4e' rise='-1024'></span> {percentage}%",
-    "format-critical": "<span color='#ea6962' rise='-1024'></span> {percentage}%",
+    "format": "<span color='#9ccfd8' rise='-1024'></span> {percentage}%",
+    "format-warning": "<span color='#ebbcba' rise='-1024'></span> {percentage}%",
+    "format-critical": "<span color='#eb6f92' rise='-1024'></span> {percentage}%",
     "tooltip": false,
     // "tooltip-format": "Memory Used: {used:0.1f} GB / {total:0.1f} GB",
     "interval": 5,
@@ -180,9 +186,9 @@
 
   "cpu": {
     "states": { "warning": 60, "critical": 85 },
-    "format": "<span color='#a9b665' letter_spacing='3840'></span> {usage}%",
-    "format-warning": "<span color='#e78a4e' letter_spacing='3840'></span> {usage}%",
-    "format-critical": "<span color='#ea6962' letter_spacing='3840'></span> {usage}%",
+    "format": "<span color='#9ccfd8' letter_spacing='3840'></span> {usage}%",
+    "format-warning": "<span color='#ebbcba' letter_spacing='3840'></span> {usage}%",
+    "format-critical": "<span color='#eb6f92' letter_spacing='3840'></span> {usage}%",
     "tooltip": false,
     "interval": 5,
     "min-length": 6,
@@ -219,8 +225,8 @@
     "format": "{icon}",
 
     "format-icons": {
-      "activated": "<span color='#d8a657' rise='-1500'></span> ",
-      "deactivated": "<span color='#928374' rise='-1500'></span> "
+      "activated": "<span color='#f6c177' rise='-1500'></span> ",
+      "deactivated": "<span color='#6e6a86' rise='-1500'></span> "
     },
 
     "tooltip-format-activated": "Presentation Mode",
@@ -231,7 +237,7 @@
   // ───────────────────────────────────────────────────────────────┤ time ├───
 
   "clock#time": {
-    "format": "<span color='#89b482' letter_spacing='5376'></span> {:%H:%M}",
+    "format": "<span color='#c4a7e7' letter_spacing='5376'></span> {:%H:%M}",
     "tooltip": false,
     "on-click": "~/.config/sway/scripts/sowon-timer",              // show/hide running timer, else rofi prompt
     "on-click-right": "~/.config/sway/scripts/sowon-timer --new",  // always start a new timer
@@ -242,7 +248,7 @@
   // ───────────────────────────────────────────────────────────────┤ date ├───
 
   "clock#date": {
-    "format": "<span color='#89b482' letter_spacing='3072'></span> {:%m-%d}",
+    "format": "<span color='#c4a7e7' letter_spacing='3072'></span> {:%m-%d}",
     "tooltip-format": "<span font_family='Comic Mono' size='11pt'>{calendar}</span>",
 
     "calendar": {
@@ -252,13 +258,13 @@
 
       "format": {
         "months":
-          "<span color='#d8a657'><b>{}</b></span>",
+          "<span color='#f6c177'><b>{}</b></span>",
         "weekdays":
-          "<span color='#a89984'>{}</span>",
+          "<span color='#908caa'>{}</span>",
         "days":
-          "<span color='#ddc7a1'>{}</span>",
+          "<span color='#e0def4'>{}</span>",
         "today":
-          "<span background='#d8a657' color='#191B1C'><b>{}</b></span>"
+          "<span background='#f6c177' color='#191724'><b>{}</b></span>"
       }
     },
 
@@ -290,10 +296,10 @@
 
   "bluetooth": {
     "format": "",
-    "format-disabled": "<span color='#928374'></span>",
-    "format-off": "<span color='#928374'></span>",
-    "format-connected": "<span color='#7daea3'></span>",
-    "format-connected-battery": "<span color='#7daea3'></span>",
+    "format-disabled": "<span color='#6e6a86'></span>",
+    "format-off": "<span color='#6e6a86'></span>",
+    "format-connected": "<span color='#c4a7e7'></span>",
+    "format-connected-battery": "<span color='#c4a7e7'></span>",
 
     "tooltip-format": 
       "{num_connections} connected",
@@ -321,11 +327,11 @@
 
     "player-icons": {
       "default": "󰝚 ",
-      "ytm-rs": "<span foreground='#98971a'>󰓇 </span>",
-      "firefox": "<span foreground='#cc241d'>󰗃 </span>"
+      "ytm-rs": "<span foreground='#9ccfd8'>󰓇 </span>",
+      "firefox": "<span foreground='#eb6f92'>󰗃 </span>"
     },
     "status-icons": {
-      "paused": "<span color='#928374'>\u200A\u200A󰏤\u2009\u2009</span>"
+      "paused": "<span color='#6e6a86'>\u200A\u200A󰏤\u2009\u2009</span>"
     },
 
     "tooltip-format": "Playing: {title} - {artist}\n{player}  ·  click: play/pause  ·  scroll: seek",
@@ -362,12 +368,12 @@
 
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "<span color='#ea6962' letter_spacing='5376'></span> {volume}%",
+    "format-muted": "<span color='#eb6f92' letter_spacing='5376'></span> {volume}%",
 
     "format-icons": {
-      "default": ["<span color='#7daea3' letter_spacing='5376'></span>", "<span color='#7daea3' letter_spacing='5376'></span>", "<span color='#7daea3' letter_spacing='5376'></span>"],
-      "headphone": "<span color='#7daea3' letter_spacing='5376'></span>",
-      "headset": "<span color='#7daea3' letter_spacing='5376'></span>"
+      "default": ["<span color='#c4a7e7' letter_spacing='5376'></span>", "<span color='#c4a7e7' letter_spacing='5376'></span>", "<span color='#c4a7e7' letter_spacing='5376'></span>"],
+      "headphone": "<span color='#c4a7e7' letter_spacing='5376'></span>",
+      "headset": "<span color='#c4a7e7' letter_spacing='5376'></span>"
     },
 
     "tooltip-format": "Device: {desc}",
@@ -382,7 +388,7 @@
 
   "backlight": {
     "format": "{icon} {percent}%",
-    "format-icons": ["<span color='#928374' letter_spacing='5376'></span>", "<span color='#928374' letter_spacing='5376'></span>", "<span color='#d8a657' letter_spacing='5376'></span>", "<span color='#d8a657' letter_spacing='5376'></span>", "<span color='#d8a657' letter_spacing='5376'></span>"],
+    "format-icons": ["<span color='#6e6a86' letter_spacing='5376'></span>", "<span color='#6e6a86' letter_spacing='5376'></span>", "<span color='#f6c177' letter_spacing='5376'></span>", "<span color='#f6c177' letter_spacing='5376'></span>", "<span color='#f6c177' letter_spacing='5376'></span>"],
     "tooltip": false,
     "on-scroll-up": "~/.config/waybar/scripts/brightness-control.sh -o i",
     "on-scroll-down": "~/.config/waybar/scripts/brightness-control.sh -o d",
@@ -401,9 +407,9 @@
     },
 
     "format": "{icon} {capacity}%",
-    "format-icons": ["<span color='#ea6962' letter_spacing='3840'></span>", "<span color='#e78a4e' letter_spacing='3840'></span>", "<span color='#d8a657' letter_spacing='3840'></span>", "<span color='#a9b665' letter_spacing='3840'></span>", "<span color='#a9b665' letter_spacing='3840'></span>"],
-    "format-charging": "<span color='#a9b665' letter_spacing='3840'></span> {capacity}%",
-    "format-plugged": "<span color='#a9b665' letter_spacing='3840'></span> {capacity}%",
+    "format-icons": ["<span color='#eb6f92' letter_spacing='3840'></span>", "<span color='#ebbcba' letter_spacing='3840'></span>", "<span color='#f6c177' letter_spacing='3840'></span>", "<span color='#9ccfd8' letter_spacing='3840'></span>", "<span color='#9ccfd8' letter_spacing='3840'></span>"],
+    "format-charging": "<span color='#9ccfd8' letter_spacing='3840'></span> {capacity}%",
+    "format-plugged": "<span color='#9ccfd8' letter_spacing='3840'></span> {capacity}%",
 
     "tooltip-format": "Discharging: {time}",
     "tooltip-format-charging": "Charging: {time}",

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Toggle the clipse clipboard picker in a floating kitty window ($mod+Shift+v).
+# Named without "clipse" on purpose: clipse kills every process whose name
+# contains "clipse" when its window opens, which would kill this script.
+# Floating/size/position come from the sway for_window rule. The border is set
+# here instead: sway sometimes resets it to default_floating_border (none) while
+# the window is being set up, so a for_window border rule doesn't stick.
+
+# Already open: close it.
+swaymsg -q '[app_id="^clipse$"] kill' 2>/dev/null && exit 0
+
+kitty --class clipse --title Clipboard \
+    -o window_padding_width=10 -o confirm_os_window_close=0 clipse &
+
+border() {
+    swaymsg -t get_tree | jq -r '.. | objects | select(.app_id? == "clipse") | .border' | head -n1
+}
+
+# For up to ~3s: whenever the window has no border, give it one. Stop once it
+# has kept the border for 0.5s, or if the window is closed.
+seen=0 good=0 i=0
+while [ $i -lt 60 ] && [ $good -lt 10 ]; do
+    sleep 0.05
+    i=$((i + 1))
+    case "$(border)" in
+        pixel) good=$((good + 1)) ;;
+        "")    [ $seen = 1 ] && exit 0 ;;  # closed again
+        *)     seen=1 good=0
+               swaymsg -q '[app_id="^clipse$"] border pixel 1' ;;
+    esac
+    [ $good -gt 0 ] && seen=1
+done

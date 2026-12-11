@@ -25,13 +25,6 @@ source ~/.config/zsh/git-extras.zsh
 PROMPT='%{$fg[cyan]%}%c%{$reset_color%} $(git_prompt_info)$(git_account_prompt_info)
 %(?:%{$fg_bold[green]%}  :%{$fg_bold[red]%}  )%{$reset_color%}'
 
-# fnm
-FNM_PATH="/home/verissimus/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-fi
-
-eval "$(fnm env --use-on-cd --log-level quiet)"
 
 source ~/.config/fzf/theme.sh
 

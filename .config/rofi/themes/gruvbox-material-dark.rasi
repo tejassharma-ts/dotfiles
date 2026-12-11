@@ -1,32 +1,32 @@
-/* Gruvbox Material Dark */
+/* Rosé Pine (main) — gruvbox variable names kept so config.rasi works unchanged */
 
 * {
-  bg0h:           #1d2021;
-  bg0:            #282828;
-  bg1:            #32302f;
-  bg2:            #32302f;
-  bg3:            #45403d;
-  bg4:            #45403d;
-  gray:           #928374;
-  fg4:            #a89984;
-  fg3:            #bdae93;
-  fg2:            #d4be98;
-  fg1:            #d4be98;
-  fg0:            #ddc7a1;
-  red:            #ea6962;
-  brightred:      #f2594b;
-  green:          #a9b665;
-  brightgreen:    #b0b846;
-  yellow:         #d8a657;
-  brightyellow:   #e3a84e;
-  blue:           #7daea3;
-  brightblue:     #5a94a9;
-  purple:         #d3869b;
-  brightpurple:   #d3577a;
-  aqua:           #89b482;
-  brightaqua:     #61a68c;
-  orange:         #e78a4e;
-  brightorange:   #f18b26;
+  bg0h:           #191724;
+  bg0:            #1f1d2e;
+  bg1:            #26233a;
+  bg2:            #26233a;
+  bg3:            #403d52;
+  bg4:            #403d52;
+  gray:           #6e6a86;
+  fg4:            #908caa;
+  fg3:            #908caa;
+  fg2:            #e0def4;
+  fg1:            #e0def4;
+  fg0:            #e0def4;
+  red:            #eb6f92;
+  brightred:      #eb6f92;
+  green:          #9ccfd8;
+  brightgreen:    #9ccfd8;
+  yellow:         #f6c177;
+  brightyellow:   #f6c177;
+  blue:           #c4a7e7;
+  brightblue:     #31748f;
+  purple:         #c4a7e7;
+  brightpurple:   #c4a7e7;
+  aqua:           #c4a7e7;
+  brightaqua:     #9ccfd8;
+  orange:         #ebbcba;
+  brightorange:   #ebbcba;
 }
 
 /* 
@@ -36,13 +36,13 @@
 */
 
 * {
-  main-bg:        #191B1C;   /* matches waybar */
+  main-bg:        #191724F2; /* waybar color at 95% opacity, like sway windows (F2 = 242/255) */
   main-fg:        @fg0;
   dim-fg:         @fg4;
   main-br:        @yellow;
   input-bg:       @bg1;
   select-bg:      @yellow;
-  select-fg:      #191B1C;
+  select-fg:      #191724;
   urgent-fg:      @red;
   active-fg:      @green;
 }

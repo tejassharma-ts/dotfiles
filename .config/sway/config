@@ -126,7 +126,6 @@ bindsym $mod+s exec toggle-ytm
 bindsym $mod+space exec "dunstctl close"
 # bindsym $mod+Shift+space exec "dunstctl close-all"
 bindsym $mod+Shift+grave exec "dunstctl history-pop"
-bindsym $mod+period exec pkill -SIGUSR1 -x waybar
 
 
 # color picker
@@ -182,6 +181,7 @@ bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ t
 # Special key to take a screenshot with grim
 bindsym $mod+p exec sway-screenshot -o $HOME/Pictures/screenshots -m window
 bindsym $mod+Shift+p exec sway-screenshot -o $HOME/Pictures/screenshots -m region --active
+bindsym Print exec sway-screenshot -o $HOME/Pictures/screenshots -m output
 
 # Lock the screen on demand instead of waiting for swayidle's timeout
 bindsym $mod+Ctrl+l exec swaylock -f
@@ -195,6 +195,13 @@ bar {
 # remove title bar and border from the window
 default_border pixel 1 
 default_floating_border none
+
+# Slight transparency for every window except browsers. Rules apply in order:
+# everything gets 0.95, then browsers are set back to fully opaque.
+# (sway fades the whole window, text included; 1 = opaque)
+for_window [all] opacity 0.95
+for_window [app_id="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
+for_window [class="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
 titlebar_padding 5 1
 titlebar_border_thickness 1
 
@@ -204,14 +211,14 @@ gaps top 31
 # waybar sits on the bottom layer (behind windows); zen mode sets this to 0 so the window covers it
 
 # title-border background text indicator child border(the window itself)
-# Gruvbox Material Dark
-client.focused                #45403d #45403d #d8a657 #d8a657 #d8a657
-client.focused_inactive       #32302f #32302f #ddc7a1 #d8a657 #282828
-client.unfocused                #282828 #1d2021 #928374 #d8a657 #282828
-client.urgent                #282828 #1d2021 #928374 #ea6962 #282828
+# Rosé Pine (main)
+client.focused                #26233a #26233a #eb6f92 #eb6f92 #eb6f92
+client.focused_inactive       #191724 #191724 #e0def4 #eb6f92 #26233a
+client.unfocused              #26233a #191724 #6e6a86 #eb6f92 #26233a
+client.urgent                 #26233a #191724 #6e6a86 #eb6f92 #26233a
 
 ## change cursor
-seat seat0 xcursor_theme Simp1e-Gruvbox-Dark 19
+seat seat0 xcursor_theme BreezeX-RosePineDawn-Linux 19
 
 xwayland enable
 
@@ -228,11 +235,11 @@ exec_always swww-daemon &
 # Put back the wallpaper last chosen in waytrogen (saved when its window is closed)
 exec waytrogen --restore
 
-# Clipboard history (cliphist): record text and images
-exec wl-paste --type text --watch cliphist store
-exec wl-paste --type image --watch cliphist store
-# Super+Shift+V: pick from history in rofi (with image thumbnails)
-bindsym $mod+Shift+v exec rofi -modi clipboard:~/.local/bin/cliphist-rofi-img -show clipboard -show-icons
+# Clipboard history (clipse): background listener records text and images
+exec clipse -listen
+# Super+Shift+V: clipse TUI in a floating kitty window (kitty image previews)
+bindsym $mod+Shift+v exec ~/.local/bin/toggle-clipboard
+for_window [app_id="^clipse$"] floating enable, resize set 50 ppt 60 ppt, move position center
 
 # Window picker ($mod+/): fuzzy-find windows on the current workspace
 bindsym $mod+slash exec ~/.config/sway/scripts/window-picker
@@ -248,4 +255,4 @@ for_window [title="- sowon \(RGFW\)$"] floating enable, resize set 640 260, move
 
 # Floating qalc calculator (toggle with $mod+c)
 for_window [app_id="floatcalc"] floating enable, resize set 50 ppt 60 ppt, move position center, move scratchpad, scratchpad show
-bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o font_size=15 -o window_padding_width=10 -o background_opacity=0.95 -o cursor_shape=block qalc
+bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o font_size=15 -o window_padding_width=10 -o cursor_shape=block qalc
