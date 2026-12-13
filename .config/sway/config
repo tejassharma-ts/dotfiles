@@ -217,7 +217,7 @@ exec waytrogen --restore
 exec clipse -listen
 # Super+Shift+V: clipse TUI in a floating kitty window (kitty image previews)
 bindsym $mod+Shift+v exec ~/.local/bin/toggle-clipboard
-for_window [app_id="^clipse$"] floating enable, resize set 50 ppt 60 ppt, move position center
+for_window [app_id="^clipse$"] floating enable, resize set 60 ppt 70 ppt, move position center
 
 # Window picker ($mod+/): fuzzy-find windows on the current workspace
 bindsym $mod+slash exec ~/.config/sway/scripts/window-picker
@@ -232,5 +232,5 @@ bindsym $mod+Shift+t exec ~/.config/sway/scripts/sowon-timer
 for_window [title="- sowon \(RGFW\)$"] floating enable, resize set 640 260, move position center, move scratchpad, scratchpad show
 
 # Floating qalc calculator (toggle with $mod+c)
-for_window [app_id="floatcalc"] floating enable, resize set 50 ppt 60 ppt, move position center, move scratchpad, scratchpad show
+for_window [app_id="floatcalc"] floating enable, resize set 60 ppt 70 ppt, move position center, move scratchpad, scratchpad show
 bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o window_padding_width=10 -o cursor_shape=block qalc

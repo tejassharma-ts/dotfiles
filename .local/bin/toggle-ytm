@@ -15,7 +15,11 @@ run_music() {
 
 # If already on the music workspace, go back to previous
 if [ "$current_ws" -eq "$music_workspace_num" ]; then
-    swaymsg workspace back_and_forth
+    if ! pgrep -x ytm-rs >/dev/null; then
+        ytm-rs &
+    else
+        swaymsg workspace back_and_forth
+    fi
 else
     # Switch to the music workspace
     swaymsg workspace number $music_workspace_num
