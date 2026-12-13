@@ -22,8 +22,18 @@ source $ZSH/oh-my-zsh.sh
 source ~/.config/zsh/git-account.zsh
 source ~/.config/zsh/git-extras.zsh
 
-PROMPT='%{$fg[cyan]%}%c%{$reset_color%} $(git_prompt_info)$(git_account_prompt_info)
-%(?:%{$fg_bold[green]%}  :%{$fg_bold[red]%}  )%{$reset_color%}'
+# Extra prompt bits: each one only shows up when it has something to say.
+export VIRTUAL_ENV_DISABLE_PROMPT=1   # venv's activate won't prepend its own "(venv)"
+prompt_ssh_info() {      # user@host, only when logged in over SSH
+  [[ -n $SSH_CONNECTION ]] && echo "%{$fg_bold[yellow]%}%n@%m%{$reset_color%} "
+}
+prompt_venv_info() {     # active Python virtualenv
+  [[ -n $VIRTUAL_ENV ]] && echo "%{$fg[blue]%}(${VIRTUAL_ENV:t})%{$reset_color%} "
+}
+prompt_jobs_info='%(1j.%{$fg[magenta]%}✦%j%{$reset_color%} .)'   # background/suspended jobs
+
+PROMPT='$(prompt_ssh_info)%{$fg[cyan]%}%c%{$reset_color%} $(git_prompt_info)$(git_account_prompt_info)$(prompt_venv_info)'"$prompt_jobs_info"'
+%(?:%{$fg_bold[green]%}❯ :%{$fg_bold[red]%}❯ )%{$reset_color%}'
 
 
 source ~/.config/fzf/theme.sh
@@ -49,3 +59,14 @@ export MANPAGER="nvim +Man!"
 
 # trovedev (added by the trovedev installer)
 . "/home/verissimus/.trovedev/env"
+
+# Rosé Pine: Qt apps (Okular, ...) use the Kvantum theme in ~/.config/Kvantum.
+# sway is started from this shell, so apps launched from sway inherit it.
+export QT_STYLE_OVERRIDE=kvantum
+
+# Rosé Pine colors for the Linux TTY (https://github.com/rose-pine/linux-tty)
+if [ "$TERM" = "linux" ]; then
+  printf '\033]P0191724\033]P1eb6f92\033]P231748f\033]P3f6c177\033]P49ccfd8\033]P5c4a7e7\033]P6ebbcba\033]P7e0def4'
+  printf '\033]P86e6a86\033]P9eb6f92\033]PA31748f\033]PBf6c177\033]PC9ccfd8\033]PDc4a7e7\033]PEebbcba\033]PFe0def4'
+  clear
+fi

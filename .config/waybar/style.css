@@ -112,7 +112,8 @@ tooltip label {
   min-height: 20px;
   margin: 2px 0;
   padding: 0 4px;
-  transition: all 120ms ease;
+  transition: none;
+  animation: none;
 }
 
 #workspaces button label {

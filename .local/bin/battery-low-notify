@@ -1,7 +1,7 @@
 #!/bin/sh
-# Notify via dunst when battery drops below 10% while discharging.
+# Notify via dunst when battery drops below 30% while discharging.
 BAT=/sys/class/power_supply/BAT0
-THRESHOLD=10
+THRESHOLD=30
 STATE="${XDG_RUNTIME_DIR:-/tmp}/battery-low-notified"
 
 cap=$(cat "$BAT/capacity")

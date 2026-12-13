@@ -2,7 +2,7 @@
 
 configuration {
   modi:                   "drun,window,run";
-  font:                   "Comic Mono 11";
+  font:                   "Comic Code Ligatures Medium 11";
   show-icons:             true;
   icon-theme:             "Papirus-Dark";
   terminal:               "kitty";

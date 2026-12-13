@@ -131,30 +131,8 @@ bindsym $mod+Shift+grave exec "dunstctl history-pop"
 # color picker
 bindsym $mod+Shift+c exec wl-color-picker clipboard
 
-#
-# Resizing containers:
-#
-mode "resize" {
-# left will shrink the containers width
-# right will grow the containers width
-# up will shrink the containers height
-# down will grow the containers height
-    bindsym $left resize shrink width 10px
-        bindsym $down resize grow height 10px
-        bindsym $up resize shrink height 10px
-        bindsym $right resize grow width 10px
-
-# Ditto, with arrow keys
-        bindsym Left resize shrink width 10px
-        bindsym Down resize grow height 10px
-        bindsym Up resize shrink height 10px
-        bindsym Right resize grow width 10px
-
-# Return to default mode
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
-}
-bindsym $mod+r mode "resize"
+# Resize: Win + right-drag (floating_modifier). The old Win+R "resize" mode was removed:
+# it silently swallowed every Win shortcut until Esc/Enter was pressed.
 
 # Control brightness
 bindsym Control+Shift+j exec changebrightness down
@@ -255,4 +233,4 @@ for_window [title="- sowon \(RGFW\)$"] floating enable, resize set 640 260, move
 
 # Floating qalc calculator (toggle with $mod+c)
 for_window [app_id="floatcalc"] floating enable, resize set 50 ppt 60 ppt, move position center, move scratchpad, scratchpad show
-bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o font_size=15 -o window_padding_width=10 -o cursor_shape=block qalc
+bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o window_padding_width=10 -o cursor_shape=block qalc

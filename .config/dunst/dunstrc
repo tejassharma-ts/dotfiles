@@ -1,50 +1,58 @@
 # See dunst(5) for all configuration options
+# Rosé Pine main — cards match the waybar islands (surface bg, accent text)
 
 [global]
     monitor = 0
     follow = none
-    width = 350
-    height = 200
+    width = (280, 380)
+    height = (0, 220)
     origin = top-right
-    offset = 10x41
+    offset = (10, 41)
     scale = 0
     notification_limit = 5
+
     progress_bar = true
-    progress_bar_height = 10
-    progress_bar_frame_width = 0
-    progress_bar_min_width = 420
-    progress_bar_max_width = 420
+    progress_bar_height = 8
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 330
+    progress_bar_max_width = 380
+    progress_bar_corner_radius = 0
+
     indicate_hidden = yes
     transparency = 0
     separator_height = 2
-    padding = 5
-    horizontal_padding = 5
-    text_icon_padding = 25
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 14
     frame_width = 1
-    frame_color = "#eb6f92"
-    gap_size = 20
+    frame_color = "#c4a7e7"
+    gap_size = 8
     separator_color = frame
     sort = yes
-    font = Comic Mono 10
-    line_height = 0
+
+    font = Comic Code Ligatures Medium 10
+    line_height = 2
     markup = full
-    format = "<i>%s</i>\n%b"
+    format = "<span size='small' foreground='#6e6a86'>%a</span>\n<b>%s</b>\n%b"
     alignment = left
     vertical_alignment = center
     show_age_threshold = 60
-    ellipsize = middle
+    ellipsize = end
     ignore_newline = no
-    stack_duplicates = false
-    hide_duplicate_count = true
+    stack_duplicates = true
+    hide_duplicate_count = false
     show_indicators = yes
+
     enable_recursive_icon_lookup = true
-    icon_theme = Win10Sur-dark
+    icon_theme = "rose-pine-icons, Papirus-Dark, Adwaita"
     icon_position = left
     min_icon_size = 32
-    max_icon_size = 96
-    icon_path = /usr/share/icons/gnome/16x16/status/:/usr/share/icons/gnome/16x16/devices/
+    max_icon_size = 32
+    icon_corner_radius = 0
+
     sticky_history = yes
-    dmenu = /usr/local/bin/rofi -dmenu -p dunst:
+    history_length = 30
+    dmenu = /usr/bin/rofi -dmenu -p dunst:
     browser = /usr/bin/xdg-open
     always_run_script = true
     title = Dunst
@@ -53,45 +61,94 @@
     ignore_dbusclose = false
     force_xwayland = false
     force_xinerama = false
-    mouse_left_click = do_action
+    mouse_left_click = do_action, close_current
     mouse_middle_click = close_current
     mouse_right_click = close_all
+
 [experimental]
     per_monitor_dpi = false
 
-
+# ── urgency ────────────────────────────────────────────────
+# low: quiet foam card
 [urgency_low]
-    # IMPORTANT: colors have to be defined in quotation marks.
-    # Otherwise the "#" and following would be interpreted as a comment.
     background = "#1f1d2e"
-    foreground = "#e0def4"
-    frame_color = "#6e6a86"
-    highlight = "#c4a7e7"
-    timeout = 10
-    # Icon for notifications with low urgency, uncomment to enable
-    #default_icon = /path/to/icon
+    foreground = "#908caa"
+    frame_color = "#403d52"
+    highlight = "#9ccfd8"
+    format = "<span size='small' foreground='#6e6a86'>%a</span>\n<b><span foreground='#9ccfd8'>%s</span></b>\n%b"
+    default_icon = /home/verissimus/.config/dunst/icons/low.svg
+    timeout = 5
 
+# normal: iris frame, gold title (waybar accent)
 [urgency_normal]
     background = "#1f1d2e"
     foreground = "#e0def4"
-    highlight = "#f6c177"
-    timeout = 10
-    # Icon for notifications with normal urgency, uncomment to enable
-    #default_icon = /path/to/icon
+    frame_color = "#c4a7e7"
+    highlight = "#f6c177, #ebbcba"
+    format = "<span size='small' foreground='#6e6a86'>%a</span>\n<b><span foreground='#f6c177'>%s</span></b>\n%b"
+    default_icon = /home/verissimus/.config/dunst/icons/normal.svg
+    timeout = 8
 
+# critical: love frame on a love-tinted card, stays until dismissed
 [urgency_critical]
-    background = "#1f1d2e"
+    background = "#2a1f2e"
     foreground = "#e0def4"
     frame_color = "#eb6f92"
+    highlight = "#eb6f92"
+    format = "<span size='small' foreground='#eb6f92'>%a  ·  critical</span>\n<b><span foreground='#eb6f92'>%s</span></b>\n%b"
+    default_icon = /home/verissimus/.config/dunst/icons/critical.svg
     timeout = 0
 
+# ── per-app ────────────────────────────────────────────────
+# brightness OSD: one line + gold→rose bar
 [brightness]
-  appname = "changebrightness"
-  history_ignore = yes
-  set_stack_tag = "brightness"
+    appname = "changebrightness"
+    history_ignore = yes
+    set_stack_tag = "brightness"
+    new_icon = /home/verissimus/.config/dunst/icons/brightness.svg
+    frame_color = "#f6c177"
+    highlight = "#f6c177, #ebbcba"
+    format = "<b><span foreground='#f6c177'>%s</span></b>  <span foreground='#908caa'>%b</span>"
+
+[nightlight]
+    summary = "Night light"
+    history_ignore = yes
+    set_stack_tag = "nightlight"
+    new_icon = /home/verissimus/.config/dunst/icons/nightlight.svg
+    frame_color = "#9ccfd8"
+    format = "<b><span foreground='#9ccfd8'>%s</span></b>  <span foreground='#908caa'>%b</span>"
 
 [music]
-  appname = "ytm-rs"
-  history_ignore = yes
-  set_stack_tag = "music"
+    appname = "ytm-rs"
+    history_ignore = yes
+    set_stack_tag = "music"
+    frame_color = "#ebbcba"
+    format = "<span size='small' foreground='#6e6a86'>now playing</span>\n<b><span foreground='#ebbcba'>%s</span></b>\n%b"
+
+[timer]
+    summary = "Time's up*"
+    frame_color = "#eb6f92"
+    new_icon = /home/verissimus/.config/dunst/icons/timer.svg
+
+# charger plug/unplug (sent by charger-arigato.sh)
+[charger-connected]
+    summary = "Charger connected"
+    history_ignore = yes
+    set_stack_tag = "charger"
+    new_icon = /home/verissimus/.config/dunst/icons/charger-connected.svg
+    foreground = "#e0def4"
+    frame_color = "#9ccfd8"
+    format = "<span size='small' foreground='#6e6a86'>power</span>\n<b><span foreground='#9ccfd8'>%s</span></b>\n%b"
+    timeout = 5
+
+[charger-disconnected]
+    summary = "Charger disconnected"
+    history_ignore = yes
+    set_stack_tag = "charger"
+    new_icon = /home/verissimus/.config/dunst/icons/charger-disconnected.svg
+    foreground = "#e0def4"
+    frame_color = "#f6c177"
+    format = "<span size='small' foreground='#6e6a86'>power</span>\n<b><span foreground='#f6c177'>%s</span></b>\n%b"
+    timeout = 5
+
 # vim: ft=cfg

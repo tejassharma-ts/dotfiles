@@ -2,10 +2,16 @@
 
 config="$HOME/.config/rofi/power-menu.rasi"
 
-actions=$(echo -e "  Lock\n  Shutdown\n  Reboot\n  Suspend\n  Hibernate\n󰞘  Logout")
+actions=$(printf '%s\n' \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰍁</span>  Lock" \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰐥</span>  Shutdown" \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰜉</span>  Reboot" \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰏦</span>  Suspend" \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰜗</span>  Hibernate" \
+  "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰍃</span>  Logout")
 
 # Display logout menu
-selected_option=$(echo -e "$actions" | rofi -dmenu -i -config "${config}" || pkill -x rofi)
+selected_option=$(echo -e "$actions" | rofi -dmenu -i -markup-rows -config "${config}" || pkill -x rofi)
 
 # Perform actions based on the selected option
 case "$selected_option" in
@@ -19,7 +25,7 @@ case "$selected_option" in
   systemctl reboot
   ;;
 *Suspend)
-  systemctl suspend
+  systemctl suspend-then-hibernate
   ;;
 *Hibernate)
   systemctl hibernate
