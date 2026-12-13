@@ -3,7 +3,7 @@
 @theme "~/.config/rofi/theme.rasi"
 
 configuration {
-  font:                   "Comic Code Ligatures Medium 11";
+  font:                   "Comic Mono 11";
   matching:               "fuzzy";
   case-smart:             true;
   click-to-exit:          true;
