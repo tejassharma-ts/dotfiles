@@ -6,7 +6,7 @@ Only the core of the workflow lives here: the window manager, bar, launcher, ter
 
 ## Current Setup
 
-![Sway desktop with the Gruvbox Material waybar: workspaces, CPU, memory, temperature, clock, power profile, volume, brightness and battery](.github/setup.jpg)
+![Sway desktop in Rosé Pine with a purple illustrated wallpaper. Waybar across the top: workspaces, temperature, memory, CPU, clock, date, wifi, bluetooth, power profile, volume, brightness, battery and a power button](.github/setup.jpg)
 
 ## What's inside
 
