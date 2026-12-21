@@ -3,7 +3,7 @@
 # Define functions
 print_error() {
   cat <<"EOF"
-Usage: ./volumecontrol.sh -[device] <actions>
+Usage: ./volumecontrol.sh -[device] <actions> [step]
 ...valid devices are...
     i   -- input device
     o   -- output device
@@ -52,7 +52,7 @@ action_volume() {
     # Increase volume if below 100
     current_vol=$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}' | sed 's/%//')
     if [ "$current_vol" -lt 100 ]; then
-      new_vol=$((current_vol + 2))
+      new_vol=$((current_vol + step))
       [ "$new_vol" -gt 100 ] && new_vol=100
       pactl set-sink-volume @DEFAULT_SINK@ "${new_vol}%"
     fi
@@ -60,7 +60,7 @@ action_volume() {
   d)
     # Decrease volume if above 0
     current_vol=$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}' | sed 's/%//')
-    new_vol=$((current_vol - 2))
+    new_vol=$((current_vol - step))
     [ "$new_vol" -lt 0 ] && new_vol=0
     pactl set-sink-volume @DEFAULT_SINK@ "${new_vol}%"
     ;;
@@ -111,6 +111,9 @@ done
 
 # Set default variables
 shift $((OPTIND - 1))
+
+# Optional step size (default 2)
+step="${2:-2}"
 
 # Execute action
 case "${1}" in

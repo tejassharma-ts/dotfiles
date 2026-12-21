@@ -59,7 +59,7 @@
 
 @define-color shadow          shade(@bg0_h, 0.5);
 @define-color main-fg         @fg0;
-@define-color main-bg         @rp_base;
+@define-color main-bg         #14121d; /* same as kitty's background */
 @define-color main-br         @fg0;
 
 @define-color active-bg       @yellow;

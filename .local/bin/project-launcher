@@ -61,5 +61,4 @@ else
     --cwd="$selected" > /dev/null
 
   tab_focus
-  kitten @ close-tab --match 'title:project-launcher' 2> /dev/null
 fi

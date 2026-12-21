@@ -24,7 +24,7 @@ is_time() { printf '%s' "$1" | grep -Eq '^([0-9]+(\.[0-9]+)?[smh]?)+$'; }
 # pick "50m work"); otherwise the highlighted preset is used (e.g. after typing "work").
 prompt() {
     out=$(printf '%s\n' "$PRESETS" | awk '{ printf "%-5s  %s\n", $1, $2 }' |
-        rofi -dmenu -i -p "Timer" -l "$(printf '%s\n' "$PRESETS" | wc -l)" \
+        rofi -dmenu -sync -i -p "Timer" -l "$(printf '%s\n' "$PRESETS" | wc -l)" \
              -format 'f	s' -theme-str 'entry { placeholder: "pick, or type 25m / 1h30m"; }') || exit 0
     typed=$(printf '%s' "${out%%	*}" | tr -d '[:space:]')
     picked=${out#*	}

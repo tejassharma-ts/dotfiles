@@ -18,7 +18,7 @@ window#waybar {
 /* ───────────────────────────────────────────────────────────┤ background ├───
 */
 window#waybar > box {
-  background: alpha(@main-bg, 0.90);
+  background: alpha(@main-bg, 0.80);
   margin: 0px;
   padding: 5px 0;
 }

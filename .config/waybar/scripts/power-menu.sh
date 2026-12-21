@@ -11,7 +11,7 @@ actions=$(printf '%s\n' \
   "<span font='JetBrainsMono Nerd Font 13' rise='-1pt'>󰍃</span>  Logout")
 
 # Display logout menu
-selected_option=$(echo -e "$actions" | rofi -dmenu -i -markup-rows -config "${config}" || pkill -x rofi)
+selected_option=$(echo -e "$actions" | rofi -dmenu -sync -i -markup-rows -config "${config}" || pkill -x rofi)
 
 # Perform actions based on the selected option
 case "$selected_option" in

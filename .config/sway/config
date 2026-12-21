@@ -119,7 +119,7 @@ exec_always ~/.config/sway/scripts/zen-mode-listener
 # Swap focus between the tiling area and the floating area
 # bindsym $mod+space focus mode_toggle
 # Custom keymapping
-bindsym $mod+tab workspace back_and_forth
+bindsym $mod+backslash workspace back_and_forth
 bindsym $mod+q exec ~/.config/waybar/scripts/power-menu.sh
 bindsym --locked XF86Explorer exec thunar
 bindsym $mod+s exec toggle-ytm
@@ -147,9 +147,9 @@ bindsym --locked XF86MonBrightnessUp exec changebrightness up
 # Utilities:
 #
 # Special keys to adjust volume via PulseAudio
-bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-bindsym --locked XF86AudioRaiseVolume exec volumeup
+bindsym --locked XF86AudioMute exec ~/.config/waybar/scripts/volume-control.sh -o m
+bindsym --locked XF86AudioLowerVolume exec ~/.config/waybar/scripts/volume-control.sh -o d 5
+bindsym --locked XF86AudioRaiseVolume exec ~/.config/waybar/scripts/volume-control.sh -o i 5
 
 # Switch audio output (speakers / Bluetooth / HDMI)
 bindsym $mod+F12 exec audio-switch
@@ -180,8 +180,11 @@ default_floating_border none
 for_window [all] opacity 0.95
 for_window [app_id="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
 for_window [class="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
+# VS Code: fully opaque too
+for_window [app_id="(?i)^(com\.microsoft\.vscode|code)"] opacity 1
+for_window [class="(?i)^code"] opacity 1
 titlebar_padding 5 1
-titlebar_border_thickness 1
+titlebar_border_thickness 0
 
 gaps inner 10
 # waybar is non-exclusive (overlay); reserve its height as a top gap instead
@@ -190,10 +193,10 @@ gaps top 31
 
 # title-border background text indicator child border(the window itself)
 # Rosé Pine (main)
-client.focused                #26233a #26233a #eb6f92 #eb6f92 #eb6f92
-client.focused_inactive       #191724 #191724 #e0def4 #eb6f92 #26233a
-client.unfocused              #26233a #191724 #6e6a86 #eb6f92 #26233a
-client.urgent                 #26233a #191724 #6e6a86 #eb6f92 #26233a
+client.focused                #1c1a29 #1c1a29 #eb6f92 #eb6f92 #eb6f92
+client.focused_inactive       #171520 #171520 #e0def4 #eb6f92 #26233a
+client.unfocused              #171520 #171520 #6e6a86 #eb6f92 #26233a
+client.urgent                 #171520 #171520 #6e6a86 #eb6f92 #26233a
 
 ## change cursor
 seat seat0 xcursor_theme BreezeX-RosePineDawn-Linux 19
@@ -222,6 +225,9 @@ for_window [app_id="^clipse$"] floating enable, resize set 60 ppt 70 ppt, move p
 # Window picker ($mod+/): fuzzy-find windows on the current workspace
 bindsym $mod+slash exec ~/.config/sway/scripts/window-picker
 for_window [app_id="^window-picker$"] floating enable, resize set 900 450, move position center, border none
+
+# Project launcher (kitty ctrl+s>f): floating fzf picker
+for_window [app_id="^project-launcher$"] floating enable, resize set 900 450, move position center, border none
 
 # Night light (wlsunset): warm 4000K from 20:00 to 07:00; $mod+Shift+n toggles it
 exec wlsunset -S 07:00 -s 20:00 -t 4000 -T 6500
