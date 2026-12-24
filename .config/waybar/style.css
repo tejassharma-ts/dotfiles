@@ -558,6 +558,23 @@ tooltip label,
   margin-top: -1px;
 }
 
+/* ────────────────────────────────────────────────────────┤ network speed ├───
+*/
+#custom-left10 {
+  color: @battery;
+  background: @battery;
+  padding-left: 2px;
+  text-shadow: -2px 0 2px rgba(0, 0, 0, 0.8);
+  font-size: 14.68px;
+}
+
+#network {
+  background: @battery;
+  color: @module-fg;
+  padding: 1px 4px 0 4px;
+  margin-bottom: -1px;
+}
+
 /* ────────────────────────────────────────────────────────┤ power profile ├───
 */
 #custom-left9 {

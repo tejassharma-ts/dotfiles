@@ -298,7 +298,7 @@
     "exec": "~/.config/waybar/scripts/wifi-status.sh",
     "return-type": "json",
     "format": "{}",
-    "on-click": "~/.config/waybar/scripts/wifi-menu.sh",
+    "on-click": "swaymsg '[app_id=\"^wifi-tui$\"] kill' || kitty -o confirm_os_window_close=0 --class wifi-tui --title Wi-Fi wlctl",
     "on-click-right": "kitty --title '󰤨  Network Manager TUI' bash -c nmtui",
     "interval": 1,
     "min-length": 1,
@@ -324,7 +324,7 @@
     "tooltip-format-enumerate-connected-battery": 
       ":: {device_alias}: 󱊣 {device_battery_percentage}%",
 
-    "on-click": "~/.config/waybar/scripts/bluetooth-menu.sh",
+    "on-click": "swaymsg '[app_id=\"^bluetooth-tui$\"] kill' || kitty -o confirm_os_window_close=0 --class bluetooth-tui --title Bluetooth bluetui",
     "on-click-right": "kitty --title '󰂯  Bluetooth TUI' bash -c bluetui",
     "interval": 1,
     "min-length": 1,

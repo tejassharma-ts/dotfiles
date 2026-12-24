@@ -226,6 +226,9 @@ for_window [app_id="^clipse$"] floating enable, resize set 60 ppt 70 ppt, move p
 bindsym $mod+slash exec ~/.config/sway/scripts/window-picker
 for_window [app_id="^window-picker$"] floating enable, resize set 900 450, move position center, border none
 
+# Wi-Fi (wlctl) and Bluetooth (bluetui) TUIs, opened by clicking their waybar icons
+for_window [app_id="^(wifi|bluetooth)-tui$"] floating enable, resize set 80 ppt 85 ppt, move position center
+
 # Project launcher (kitty ctrl+s>f): floating fzf picker
 for_window [app_id="^project-launcher$"] floating enable, resize set 900 450, move position center, border none
 
