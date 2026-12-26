@@ -10,8 +10,8 @@
 
 typeset -gA _GIT_ACCOUNTS
 _GIT_ACCOUNTS=(
-  personal "tejassharma-ts|you@personal.example|$HOME/.ssh/id_rsa_personal"
-  work     "TEJAS|you@work.example|$HOME/.ssh/id_ed25519"
+  personal "tejassharma-ts|tejassharma2021@outlook.com|$HOME/.ssh/id_rsa_personal"
+  work     "TEJAS|tejas@trackier.com|$HOME/.ssh/id_ed25519"
 )
 
 # Real names/emails live outside the repo; this file redefines _GIT_ACCOUNTS.

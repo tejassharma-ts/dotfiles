@@ -226,10 +226,10 @@ tooltip label {
   margin-bottom: 0;
 }
 
-/* ──────────────────────────────────────────────────────┤ debian badge ├──────
-   Hexagon is drawn by scripts/make-debian-badge.sh
+/* ──────────────────────────────────────────────────────┤ arch badge ├────────
+   Hexagon is drawn by scripts/make-arch-badge.sh
 */
-#image.debian {
+#image.arch {
   background: transparent;
   margin: 0 3px;
 }

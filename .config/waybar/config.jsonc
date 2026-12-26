@@ -39,7 +39,7 @@
     "cpu",                  // cpu
     "custom/leftin1",
 
-    "image#debian",         // debian swirl (hexagon)
+    "image#arch",           // arch logo (hexagon)
 
     "custom/rightin1",
     // "idle_inhibitor",    // idle inhibitor (removed)
@@ -231,8 +231,8 @@
 
   // ─────────────────────────────────────────────────────────────┤ distro ├───
 
-  "image#debian": {
-    "exec": "echo ~/.config/waybar/debian-badge.png",
+  "image#arch": {
+    "exec": "echo ~/.config/waybar/arch-badge.png",
     "size": 39,
     "tooltip": false
   },
