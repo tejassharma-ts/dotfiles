@@ -1,0 +1,99 @@
+# Arch packages, one per line. Used by the "packages" step of setup.sh.
+# To add a program: put its package name in the right group and run
+#   ./setup.sh packages
+
+# --- Desktop ---
+sway
+swaybg                  # draws the wallpaper
+xorg-xwayland           # for older X11 apps (the sowon timer needs it)
+waybar
+rofi                    # launcher and menus
+dunst                   # notifications
+libnotify               # notify-send
+wlsunset                # night light
+kitty
+thunar                  # file manager
+gvfs                    # trash and USB drives in thunar
+tumbler                 # thumbnails in thunar
+firefox
+zenity
+xdg-desktop-portal-gtk  # save/open windows used by browsers
+
+# --- Screenshots and clipboard ---
+grim
+slurp
+wl-clipboard
+imagemagick
+
+# --- Sound and video ---
+pipewire-pulse
+pipewire-alsa
+pipewire-jack           # waybar needs a "jack", and pacman would pick another one
+wireplumber
+libpulse                # pactl
+playerctl
+mpv
+sound-theme-freedesktop # the timer's alarm sound
+
+# --- Laptop hardware ---
+linux-firmware          # Wi-Fi, Bluetooth and graphics don't work without it
+sof-firmware            # sound on newer Intel laptops
+intel-ucode             # processor fixes (AMD: amd-ucode)
+vulkan-intel            # graphics (AMD: vulkan-radeon)
+intel-media-driver      # smooth video on Intel (AMD: remove this line)
+networkmanager
+bluez
+bluez-utils             # bluetoothctl
+bluetui                 # bluetooth menu
+brightnessctl
+power-profiles-daemon
+python-gobject          # powerprofilesctl doesn't start without it
+upower
+lm_sensors
+fwupd                   # firmware updates
+
+# --- Look ---
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+otf-font-awesome        # icons in the bar
+papirus-icon-theme
+kvantum                 # theme for Qt 6 apps
+kvantum-qt5             # and Qt 5
+gsettings-desktop-schemas
+terminus-font           # bigger console text
+
+# --- Terminal ---
+zsh
+fzf
+jq
+libqalculate            # qalc
+lazygit
+yazi
+github-cli              # gh
+tree
+vim
+neovim
+tree-sitter-cli         # syntax highlighting in nvim
+fastfetch
+openssh
+man-db
+man-pages
+less
+
+# --- Used by setup.sh itself ---
+base-devel              # compiler and makepkg
+curl
+git
+stow
+unzip
+
+# --- Programming ---
+go
+clang                   # also has clangd and clang-format
+
+# --- To build sowon ---
+mesa
+libxcursor
+libxrandr
+libxi

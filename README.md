@@ -38,6 +38,15 @@ cd ~/github/dotfiles
 
 It installs the programs, fonts and themes, and links these configs into place with [GNU Stow](https://www.gnu.org/software/stow/). Stow refuses to overwrite existing files, so move any configs it complains about first. When it finishes, it lists the few things left to do by hand.
 
+For Arch Linux, use the script in `arch` instead:
+
+```bash
+sudo pacman -S --needed git
+git clone https://github.com/tejassharma-ts/dotfiles.git ~/github/dotfiles
+cd ~/github/dotfiles/arch
+./setup.sh
+```
+
 Run only some steps with `./setup.sh fonts themes`, or see them all with `./setup.sh --list`. Every step is safe to run again.
 
 | To change | Edit |
