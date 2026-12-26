@@ -2,11 +2,16 @@
 
 source ~/.config/fzf/theme.sh
 
-selected=$(find ~/walls -mindepth 2 -maxdepth 2 -type f \( -name "*.png" -o -name "*.jpg" \) | fzf )
+selected=$(find ~/walls -mindepth 1 -maxdepth 2 -type f \( -name "*.png" -o -name "*.jpg" \) | fzf )
 
 [[ -z $selected ]] && exit 0
 
-swww img -t fade --transition-step 10 $selected
+# Start the new wallpaper first, then stop the old one, so there is no flash
+old=$(pgrep -x swaybg)
+setsid -f swaybg -m fill -i "$selected" >/dev/null 2>&1
+sleep 0.5
+[[ -n $old ]] && kill $old
+exit 0
 
 # wall_name=$(basename "$selected")
 

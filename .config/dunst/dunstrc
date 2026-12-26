@@ -76,7 +76,7 @@
     frame_color = "#403d52"
     highlight = "#9ccfd8"
     format = "<span size='small' foreground='#6e6a86'>%a</span>\n<b><span foreground='#9ccfd8'>%s</span></b>\n%b"
-    default_icon = /home/verissimus/.config/dunst/icons/low.svg
+    default_icon = ~/.config/dunst/icons/low.svg
     timeout = 5
 
 # normal: iris frame, gold title (waybar accent)
@@ -86,7 +86,7 @@
     frame_color = "#c4a7e7"
     highlight = "#f6c177, #ebbcba"
     format = "<span size='small' foreground='#6e6a86'>%a</span>\n<b><span foreground='#f6c177'>%s</span></b>\n%b"
-    default_icon = /home/verissimus/.config/dunst/icons/normal.svg
+    default_icon = ~/.config/dunst/icons/normal.svg
     timeout = 8
 
 # critical: love frame on a love-tinted card, stays until dismissed
@@ -96,7 +96,7 @@
     frame_color = "#eb6f92"
     highlight = "#eb6f92"
     format = "<span size='small' foreground='#eb6f92'>%a  ·  critical</span>\n<b><span foreground='#eb6f92'>%s</span></b>\n%b"
-    default_icon = /home/verissimus/.config/dunst/icons/critical.svg
+    default_icon = ~/.config/dunst/icons/critical.svg
     timeout = 0
 
 # ── per-app ────────────────────────────────────────────────
@@ -105,7 +105,7 @@
     appname = "changebrightness"
     history_ignore = yes
     set_stack_tag = "brightness"
-    new_icon = /home/verissimus/.config/dunst/icons/brightness.svg
+    new_icon = ~/.config/dunst/icons/brightness.svg
     frame_color = "#f6c177"
     highlight = "#f6c177, #ebbcba"
     format = "<b><span foreground='#f6c177'>%s</span></b>  <span foreground='#908caa'>%b</span>"
@@ -114,7 +114,7 @@
     summary = "Night light"
     history_ignore = yes
     set_stack_tag = "nightlight"
-    new_icon = /home/verissimus/.config/dunst/icons/nightlight.svg
+    new_icon = ~/.config/dunst/icons/nightlight.svg
     frame_color = "#9ccfd8"
     format = "<b><span foreground='#9ccfd8'>%s</span></b>  <span foreground='#908caa'>%b</span>"
 
@@ -128,14 +128,14 @@
 [timer]
     summary = "Time's up*"
     frame_color = "#eb6f92"
-    new_icon = /home/verissimus/.config/dunst/icons/timer.svg
+    new_icon = ~/.config/dunst/icons/timer.svg
 
 # charger plug/unplug (sent by charger-arigato.sh)
 [charger-connected]
     summary = "Charger connected"
     history_ignore = yes
     set_stack_tag = "charger"
-    new_icon = /home/verissimus/.config/dunst/icons/charger-connected.svg
+    new_icon = ~/.config/dunst/icons/charger-connected.svg
     foreground = "#e0def4"
     frame_color = "#9ccfd8"
     format = "<span size='small' foreground='#6e6a86'>power</span>\n<b><span foreground='#9ccfd8'>%s</span></b>\n%b"
@@ -145,7 +145,7 @@
     summary = "Charger disconnected"
     history_ignore = yes
     set_stack_tag = "charger"
-    new_icon = /home/verissimus/.config/dunst/icons/charger-disconnected.svg
+    new_icon = ~/.config/dunst/icons/charger-disconnected.svg
     foreground = "#e0def4"
     frame_color = "#f6c177"
     format = "<span size='small' foreground='#6e6a86'>power</span>\n<b><span foreground='#f6c177'>%s</span></b>\n%b"

@@ -20,7 +20,7 @@ configuration {
   sort:                   true;
   sorting-method:         "fzf";
   drun-match-fields:      "name,generic,exec,categories,keywords";
-  drun-use-desktop-cache: true;   /* faster startup */
+  drun-use-desktop-cache: false;  /* true hides newly installed apps until the cache is rebuilt */
   disable-history:        false;  /* recently used apps float to the top */
 
   /* Behavior */

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+export PATH="$HOME/.local/bin:$PATH"   # sway may start without ~/.local/bin in PATH
 
 case $1 in
 up)

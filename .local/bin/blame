@@ -112,7 +112,7 @@ blame_info=$(git blame -L "${LINE},${LINE}" "${FILE}" 2>&1) || error "Failed to 
 debug "Blame info: $blame_info"
 
 # Extract the commit ID (possibly shortened)
-short_commit_id=$(echo "$blame_info" | awk '{print $1}')
+short_commit_id=$(echo "$blame_info" | awk '{sub(/^\^/, "", $1); print $1}')
 [ -n "$short_commit_id" ] || error "Could not extract commit ID from blame output"
 debug "Short Commit ID: $short_commit_id"
 

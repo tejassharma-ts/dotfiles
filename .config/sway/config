@@ -122,26 +122,26 @@ exec_always ~/.config/sway/scripts/zen-mode-listener
 bindsym $mod+backslash workspace back_and_forth
 bindsym $mod+q exec ~/.config/waybar/scripts/power-menu.sh
 bindsym --locked XF86Explorer exec thunar
-bindsym $mod+s exec toggle-ytm
+bindsym $mod+s exec ~/.local/bin/toggle-ytm
 bindsym $mod+space exec "dunstctl close"
 # bindsym $mod+Shift+space exec "dunstctl close-all"
 bindsym $mod+Shift+grave exec "dunstctl history-pop"
 
 
 # color picker
-bindsym $mod+Shift+c exec wl-color-picker clipboard
+bindsym $mod+Shift+c exec ~/.local/bin/wl-color-picker clipboard
 
 # Resize: Win + right-drag (floating_modifier). The old Win+R "resize" mode was removed:
 # it silently swallowed every Win shortcut until Esc/Enter was pressed.
 
 # Control brightness
-bindsym Control+Shift+j exec changebrightness down
+bindsym Control+Shift+j exec ~/.local/bin/changebrightness down
 
-bindsym Control+Shift+k exec changebrightness up
+bindsym Control+Shift+k exec ~/.local/bin/changebrightness up
 
-bindsym --locked XF86MonBrightnessDown exec changebrightness down
+bindsym --locked XF86MonBrightnessDown exec ~/.local/bin/changebrightness down
 
-bindsym --locked XF86MonBrightnessUp exec changebrightness up
+bindsym --locked XF86MonBrightnessUp exec ~/.local/bin/changebrightness up
 
 #
 # Utilities:
@@ -152,17 +152,17 @@ bindsym --locked XF86AudioLowerVolume exec ~/.config/waybar/scripts/volume-contr
 bindsym --locked XF86AudioRaiseVolume exec ~/.config/waybar/scripts/volume-control.sh -o i 5
 
 # Switch audio output (speakers / Bluetooth / HDMI)
-bindsym $mod+F12 exec audio-switch
-bindsym $mod+Shift+F12 exec audio-switch menu
+bindsym $mod+F12 exec ~/.local/bin/audio-switch
+bindsym $mod+Shift+F12 exec ~/.local/bin/audio-switch menu
 bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 
 # Special key to take a screenshot with grim
-bindsym $mod+p exec sway-screenshot -o $HOME/Pictures/screenshots -m window
-bindsym $mod+Shift+p exec sway-screenshot -o $HOME/Pictures/screenshots -m region --active
-bindsym Print exec sway-screenshot -o $HOME/Pictures/screenshots -m output
+bindsym $mod+p exec ~/.local/bin/sway-screenshot -o $HOME/Pictures/screenshots -m window
+bindsym $mod+Shift+p exec ~/.local/bin/sway-screenshot -o $HOME/Pictures/screenshots -m region --active
+bindsym Print exec ~/.local/bin/sway-screenshot -o $HOME/Pictures/screenshots -m output
 
 # Lock the screen on demand instead of waiting for swayidle's timeout
-bindsym $mod+Ctrl+l exec swaylock -f
+bindsym $mod+Ctrl+l exec ~/.local/bin/swaylock -f
 bar {
     position top
     swaybar_command waybar
@@ -174,10 +174,7 @@ bar {
 default_border pixel 1 
 default_floating_border none
 
-# Slight transparency for every window except browsers. Rules apply in order:
-# everything gets 0.95, then browsers are set back to fully opaque.
-# (sway fades the whole window, text included; 1 = opaque)
-for_window [all] opacity 0.95
+for_window [all] opacity 1
 for_window [app_id="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
 for_window [class="(?i)^(helium|google-chrome|chromium|firefox)"] opacity 1
 # VS Code: fully opaque too
@@ -199,7 +196,7 @@ client.unfocused              #171520 #171520 #6e6a86 #eb6f92 #26233a
 client.urgent                 #171520 #171520 #6e6a86 #eb6f92 #26233a
 
 ## change cursor
-seat seat0 xcursor_theme BreezeX-RosePineDawn-Linux 19
+seat seat0 xcursor_theme Qogir-cursors 19
 
 xwayland enable
 
@@ -212,12 +209,11 @@ for_window [class="^(?i)ytm-rs$"] move container to workspace 11
 
 bindsym $mod+Shift+Space floating toggle
 
-exec_always swww-daemon &
 # Put back the wallpaper last chosen in waytrogen (saved when its window is closed)
 exec waytrogen --restore
 
 # Clipboard history (clipse): background listener records text and images
-exec clipse -listen
+exec ~/.local/bin/clipse -listen
 # Super+Shift+V: clipse TUI in a floating kitty window (kitty image previews)
 bindsym $mod+Shift+v exec ~/.local/bin/toggle-clipboard
 for_window [app_id="^clipse$"] floating enable, resize set 60 ppt 70 ppt, move position center
@@ -230,7 +226,7 @@ for_window [app_id="^window-picker$"] floating enable, resize set 900 450, move 
 for_window [app_id="^(wifi|bluetooth)-tui$"] floating enable, resize set 80 ppt 85 ppt, move position center
 
 # Project launcher (kitty ctrl+s>f): floating fzf picker
-for_window [app_id="^project-launcher$"] floating enable, resize set 900 450, move position center, border none
+for_window [app_id="^project-launcher$"] floating enable, resize set 60 ppt 70 ppt, move position center, border none
 
 # Night light (wlsunset): warm 4000K from 20:00 to 07:00; $mod+Shift+n toggles it
 exec wlsunset -S 07:00 -s 20:00 -t 4000 -T 6500
@@ -242,4 +238,4 @@ for_window [title="- sowon \(RGFW\)$"] floating enable, resize set 640 260, move
 
 # Floating qalc calculator (toggle with $mod+c)
 for_window [app_id="floatcalc"] floating enable, resize set 60 ppt 70 ppt, move position center, move scratchpad, scratchpad show
-bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o window_padding_width=10 -o cursor_shape=block qalc
+bindsym $mod+c exec swaymsg '[app_id="floatcalc"] scratchpad show' || kitty --class floatcalc --title Calculator -o window_padding_width=10 -o cursor_shape=block ~/.local/bin/calc

@@ -16,6 +16,9 @@ alias cls=clear
 alias hx=helix
 alias vim=nvim
 
+# Bind widgets once, not before every prompt: re-binding delayed the prompt ~9ms after each
+# command, long enough for kitty to draw a frame without it
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 source $ZSH/oh-my-zsh.sh
 
 # git-account: pick which GitHub account git uses in this shell
@@ -39,11 +42,11 @@ PROMPT='$(prompt_ssh_info)%{$fg[cyan]%}%c%{$reset_color%} $(git_prompt_info)$(gi
 source ~/.config/fzf/theme.sh
 
 
-export PATH=$PATH:/home/verissimus/.spicetify
+export PATH=$PATH:$HOME/.spicetify
 
 export NVM_DIR="$HOME/.nvm"
 # Put default node on PATH instantly (no nvm.sh load)
-_nvm_default=$(ls -d "$NVM_DIR"/versions/node/v$(cat "$NVM_DIR/alias/default" 2>/dev/null)* 2>/dev/null | tail -1)
+[ -s "$NVM_DIR/alias/default" ] && _nvm_default=$(ls -d "$NVM_DIR"/versions/node/v$(cat "$NVM_DIR/alias/default" 2>/dev/null)* 2>/dev/null | tail -1)
 [ -n "$_nvm_default" ] && export PATH="$_nvm_default/bin:$PATH"
 unset _nvm_default
 # Load the real nvm only when you first run it
@@ -58,11 +61,13 @@ nvm() {
 export MANPAGER="nvim +Man!"
 
 # trovedev (added by the trovedev installer)
-. "/home/verissimus/.trovedev/env"
+[ -f "$HOME/.trovedev/env" ] && . "$HOME/.trovedev/env"
 
 # Rosé Pine: Qt apps (Okular, ...) use the Kvantum theme in ~/.config/Kvantum.
 # sway is started from this shell, so apps launched from sway inherit it.
 export QT_STYLE_OVERRIDE=kvantum
+# Qt apps take their font (and icons) from the GTK settings.
+export QT_QPA_PLATFORMTHEME=gtk3
 
 # Rosé Pine colors for the Linux TTY (https://github.com/rose-pine/linux-tty)
 if [ "$TERM" = "linux" ]; then

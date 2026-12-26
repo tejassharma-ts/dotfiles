@@ -1,0 +1,80 @@
+# Debian packages, one per line. Used by the "packages" step of setup.sh.
+# To add a program: put its package name in the right group and run
+#   ./setup.sh packages
+
+# --- Desktop ---
+sway
+swaybg                  # draws the wallpaper
+swaylock
+xwayland                # for older X11 apps (the sowon timer needs it)
+waybar
+dunst                   # notifications
+libnotify-bin
+wlsunset                # night light
+kitty
+thunar                  # file manager
+firefox-esr
+zenity
+xdg-desktop-portal-gtk  # save/open windows used by browsers
+foot-                   # the "-" means: don't install (sway suggests it)
+
+# --- Screenshots and clipboard ---
+grim
+slurp
+wl-clipboard
+imagemagick
+
+# --- Sound and video ---
+pipewire-pulse
+wireplumber
+pulseaudio-utils        # pactl
+playerctl
+mpv
+
+# --- Laptop hardware ---
+network-manager
+bluez
+brightnessctl           # its udev rule lets the video group change brightness
+power-profiles-daemon
+upower
+lm-sensors
+fwupd                   # firmware updates
+
+# --- Look ---
+fonts-noto-cjk
+fonts-noto-color-emoji
+papirus-icon-theme
+qt-style-kvantum
+qt5-gtk-platformtheme
+qt6-gtk-platformtheme
+libglib2.0-bin          # gsettings
+
+# --- Terminal ---
+zsh
+fzf
+jq
+qalc
+lazygit
+gh
+tree
+vim
+fastfetch
+
+# --- Used by setup.sh itself ---
+curl
+git
+stow
+unzip
+xz-utils
+
+# --- Programming ---
+build-essential
+golang-go
+clangd
+clang-format
+
+# --- To build sowon ---
+libgl-dev
+libxcursor-dev
+libxrandr-dev
+libxi-dev

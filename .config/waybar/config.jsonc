@@ -39,9 +39,7 @@
     "cpu",                  // cpu
     "custom/leftin1",
 
-    "custom/left5",
-    "custom/distro",        // distro icon
-    "custom/right2",
+    "image#debian",         // debian swirl (hexagon)
 
     "custom/rightin1",
     // "idle_inhibitor",    // idle inhibitor (removed)
@@ -233,8 +231,9 @@
 
   // ─────────────────────────────────────────────────────────────┤ distro ├───
 
-  "custom/distro": {
-    "format": " ",
+  "image#debian": {
+    "exec": "echo ~/.config/waybar/debian-badge.png",
+    "size": 39,
     "tooltip": false
   },
 
@@ -387,7 +386,7 @@
 
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "<span color='#eb6f92' letter_spacing='5376'></span> {volume}%",
+    "format-muted": "<span color='#eb6f92' letter_spacing='5376'></span> {volume}%",
 
     "format-icons": {
       "default": ["<span color='#c4a7e7' letter_spacing='5376'></span>", "<span color='#c4a7e7' letter_spacing='5376'></span>", "<span color='#c4a7e7' letter_spacing='5376'></span>"],

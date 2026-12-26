@@ -223,39 +223,22 @@ tooltip label {
 
 #custom-leftin1 {
   color: @cpu;
-  margin-bottom: -1px;
+  margin-bottom: 0;
 }
 
-/* ──────────────────────────────────────────────────────────┤ distro icon ├───
+/* ──────────────────────────────────────────────────────┤ debian badge ├──────
+   Hexagon is drawn by scripts/make-debian-badge.sh
 */
-#custom-left5 {
-  color: @distro-bg;
+#image.debian {
   background: transparent;
-  text-shadow: none;
-  margin-bottom: -2px;
-  padding-left: 3px;
-}
-
-#custom-distro {
-  color: @distro-fg;
-  background: @distro-bg;
-  margin: 0 -1px -2px 0;
-  padding: 0 0 0 3px;
-  text-shadow: 0 0 1.5px rgba(0, 0, 0, 1);
-}
-
-#custom-right2 {
-  color: @distro-bg;
-  background: transparent;
-  text-shadow: none;
-  margin-bottom: -2px;
+  margin: 0 3px;
 }
 
 /* ─────────────────────────────────────────────────────────────────┤ time ├───
 */
 #custom-rightin1 {
   color: @time;
-  margin-bottom: -1px;
+  margin-bottom: 0;
 }
 
 #idle_inhibitor {
@@ -412,7 +395,7 @@ tooltip label {
 #custom-leftin2 {
   color: @battery;
   background: transparent;
-  margin-bottom: -1px;
+  margin-bottom: 0;
 }
 
 #custom-power {
@@ -469,7 +452,7 @@ tooltip label,
 #custom-right3,
 #custom-right4,
 #custom-right5 {
-  font-size: 14.68px;
+  font-size: 15.68px;
 }
 
 /* ─────────────────────────────────────────────────┤ left & right inverse ├───
@@ -477,7 +460,7 @@ tooltip label,
 #custom-leftin1,
 #custom-leftin2,
 #custom-rightin1 {
-  font-size: 15.5px;
+  font-size: 15.68px;
 }
 
 /* ──────────────────────────────────────────────────────────┤ distro icon ├───
@@ -565,7 +548,7 @@ tooltip label,
   background: @battery;
   padding-left: 2px;
   text-shadow: -2px 0 2px rgba(0, 0, 0, 0.8);
-  font-size: 14.68px;
+  font-size: 15.68px;
 }
 
 #network {
@@ -582,7 +565,7 @@ tooltip label,
   background: transparent;
   padding-left: 3px;
   text-shadow: -2px 0 2px rgba(0, 0, 0, 0.8);
-  font-size: 14.68px;
+  font-size: 15.68px;
 }
 
 #custom-powerprofile {

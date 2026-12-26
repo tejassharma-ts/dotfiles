@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TLP power profile indicator / switcher.
+# Power profile indicator / switcher (power-profiles-daemon, or TLP if that is absent).
 #   no args : print waybar JSON for the current profile
 #   next    : cycle power-saver -> balanced -> performance
 #   prev    : cycle the other way
@@ -9,7 +9,11 @@ profiles=(power-saver balanced performance)
 
 current() {
   local m
-  m=$(tlp-stat -m 2>/dev/null)
+  if command -v powerprofilesctl >/dev/null; then
+    m=$(powerprofilesctl get 2>/dev/null)
+  else
+    m=$(tlp-stat -m 2>/dev/null)
+  fi
   m=${m%%/*}
   [[ -z $m ]] && m=$(cat /sys/firmware/acpi/platform_profile 2>/dev/null)
   case $m in
@@ -17,6 +21,14 @@ current() {
     power-saver | low-power) echo power-saver ;;
     *) echo balanced ;;
   esac
+}
+
+set_profile() {
+  if command -v powerprofilesctl >/dev/null; then
+    powerprofilesctl set "$1" >/dev/null 2>&1
+  else
+    sudo -n /usr/bin/tlp "$1" >/dev/null 2>&1 || pkexec /usr/bin/tlp "$1" >/dev/null 2>&1
+  fi
 }
 
 switch() {
@@ -27,12 +39,10 @@ switch() {
   if [[ $1 == prev ]]; then next=${profiles[(idx - 1 + n) % n]}
   else next=${profiles[(idx + 1) % n]}; fi
 
-  if ! sudo -n /usr/bin/tlp "$next" >/dev/null 2>&1; then
-    pkexec /usr/bin/tlp "$next" >/dev/null 2>&1 || {
-      notify-send -a waybar "Power profile" "Could not switch to $next" 2>/dev/null
-      exit 1
-    }
-  fi
+  set_profile "$next" || {
+    notify-send -a waybar "Power profile" "Could not switch to $next" 2>/dev/null
+    exit 1
+  }
   pkill -RTMIN+$SIGNAL -x waybar
 }
 

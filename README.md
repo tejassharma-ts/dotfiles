@@ -1,6 +1,6 @@
 # dotfiles
 
-My Arch Linux + Sway setup. [Rosé Pine](https://rosepinetheme.com) (main) everywhere, Comic Mono, and a pile of small scripts that glue the workflow together.
+My Debian + Sway setup. [Rosé Pine](https://rosepinetheme.com) (main) everywhere, Comic Mono, and a pile of small scripts that glue the workflow together.
 
 Only the core of the workflow lives here: the window manager, bar, launcher, terminal, shell and the scripts I bind to keys. App-specific configs (browsers and so on) stay out. My Neovim config has [its own repo](https://github.com/tejassharma-ts/nvim).
 
@@ -18,34 +18,32 @@ Only the core of the workflow lives here: the window manager, bar, launcher, ter
 | `.config/dunst` | Notifications |
 | `.config/swaylock` | Lock screen |
 | `.config/kitty` | Terminal, with tab/split keybinds under `ctrl+s` |
-| `.zshrc`, `.p10k.zsh`, `.config/zsh` | Shell, prompt, git helpers and per-repo git account switching |
+| `zsh`, `.config/zsh` | Shell, prompt, git helpers and per-repo git account switching |
 | `.config/fzf`, `.config/yazi`, `.config/lazygit`, `.config/git` | CLI tools |
 | `.config/gtk-3.0`, `.config/gtk-4.0` | GTK theme and cursor |
 | `.config/systemd/user` | Battery-low alert, and a sound that plays when the charger is plugged in |
+| `setup.sh`, `setup` | Installs everything on a new Debian machine |
 | `.local/bin` | Scripts: screenshots, audio output switch, project launcher, wallpaper picker, clipboard history and more |
 
 ## Install
 
-The repo mirrors `$HOME`, so [GNU Stow](https://www.gnu.org/software/stow/) can symlink everything into place.
+For Debian 13 on a 64-bit Intel/AMD computer:
 
 ```bash
-sudo pacman -S stow
-git clone https://github.com/tejassharma-ts/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-stow --no-folding .
+sudo apt install git
+git clone https://github.com/tejassharma-ts/dotfiles.git ~/github/dotfiles
+cd ~/github/dotfiles
+./setup.sh
 ```
 
-Stow refuses to overwrite existing files, so back up or remove any configs it complains about first.
+It installs the programs, fonts and themes, and links these configs into place with [GNU Stow](https://www.gnu.org/software/stow/). Stow refuses to overwrite existing files, so move any configs it complains about first. When it finishes, it lists the few things left to do by hand.
 
-Then enable the user services:
+Run only some steps with `./setup.sh fonts themes`, or see them all with `./setup.sh --list`. Every step is safe to run again.
 
-```bash
-systemctl --user enable --now battery-low-notify.timer charger-arigato.service
-```
+| To change | Edit |
+|---|---|
+| Debian packages | `setup/packages.txt` |
+| Programs, fonts and themes from elsewhere | `setup/downloads.txt` |
+| How things are set up | the matching `step_` function in `setup.sh` |
 
-## Dependencies
-
-- **Desktop:** `sway` `swaylock` `waybar` `rofi` `dunst` `swww` `wlsunset` `grim` `slurp` `wl-clipboard` `clipse`
-- **Terminal:** `kitty` `zsh` with [oh-my-zsh](https://ohmyz.sh), `zsh-autosuggestions` and `zsh-syntax-highlighting`
-- **Tools:** `fzf` `yazi` `lazygit` `jq` `libnotify` `brightnessctl` `playerctl` `pipewire-pulse` `networkmanager` `bluez-utils`
-- **Fonts and theme:** Comic Mono, JetBrainsMono Nerd Font, Noto Sans CJK, Rosé Pine GTK theme and icons, BreezeX Rosé Pine Dawn cursor
+The main font, Comic Code, is paid and not included. Put its `.otf` files in `~/Downloads/Comic Code` before running, or run `./setup.sh fonts` later.

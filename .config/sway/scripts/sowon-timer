@@ -9,7 +9,7 @@
 #
 # sowon exit codes: 0 = countdown finished (-e), 1 = bad time input, 2 = window closed manually.
 
-SOWON=/home/verissimus/github/sowon/sowon
+SOWON=$HOME/github/sowon/sowon
 SOUND=/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga
 REPEAT=1
 

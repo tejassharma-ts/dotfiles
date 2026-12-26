@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# qalc with the same ❯ prompt as the shell.
+# qalc hardcodes "> ", so a tiny library swaps it as qalc asks readline for input.
+# It is built once into ~/.cache; without a C compiler this is just plain qalc.
+lib="${XDG_CACHE_HOME:-$HOME/.cache}/qalc-prompt.so"
+
+if [[ ! -e $lib || $0 -nt $lib ]] && command -v cc >/dev/null; then
+  mkdir -p "${lib%/*}"
+  cc -shared -fPIC -O2 -o "$lib.$$" -x c - -ldl 2>/dev/null <<'C' && mv "$lib.$$" "$lib"
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <string.h>
+char *readline(const char *prompt) {
+  static char *(*real)(const char *);
+  if (!real) real = (char *(*)(const char *))dlsym(RTLD_NEXT, "readline");
+  if (prompt && !strcmp(prompt, "> "))
+    prompt = "\001\033[1;32m\002\xe2\x9d\xaf\001\033[0m\002 ";
+  return real(prompt);
+}
+C
+fi
+
+[[ -e $lib ]] && export LD_PRELOAD="$lib${LD_PRELOAD:+:$LD_PRELOAD}"
+exec qalc "$@"
