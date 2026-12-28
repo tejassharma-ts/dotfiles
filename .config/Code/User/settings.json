@@ -1,0 +1,84 @@
+{
+  // ---- Font (same as Kitty: Comic Code Ligatures Medium, 12.5pt = 16.7px) ----
+  "editor.fontFamily": "'Comic Code Ligatures', 'JetBrainsMono Nerd Font', monospace",
+  "editor.fontSize": 16.7,
+  "editor.fontWeight": "500",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Comic Code Ligatures', 'JetBrainsMono Nerd Font', monospace",
+  "terminal.integrated.fontSize": 16.7,
+  "terminal.integrated.fontWeight": "500",
+  "terminal.integrated.fontLigatures.enabled": true,
+
+  // ---- Theme ----
+  "workbench.colorTheme": "Rosé Pine",
+
+  // ---- Vim ----
+  // Follow the Sway layout (caps:swapescape) instead of physical keys
+  "keyboard.dispatch": "keyCode",
+
+  // ---- Minimal look ----
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "workbench.activityBar.location": "top",
+  "workbench.tree.indent": 10,
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.layoutControl.enabled": false,
+  "workbench.navigationControl.enabled": false,
+  "window.commandCenter": false,
+  "window.menuBarVisibility": "toggle",
+
+  // ---- No AI / chat ----
+  "chat.disableAIFeatures": true,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "C_Cpp.copilotHover": "disabled",
+
+  // ---- Debugging, available in every folder ----
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Go: current package",
+        "type": "go",
+        "request": "launch",
+        "mode": "auto",
+        "program": "${fileDirname}",
+        "cwd": "${fileDirname}",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "C/C++: current file",
+        "type": "cppdbg",
+        "request": "launch",
+        "preLaunchTask": "build current C/C++ file",
+        "program": "/tmp/vscode-debug-${fileBasenameNoExtension}",
+        "cwd": "${fileDirname}",
+        "MIMode": "gdb",
+        "miDebuggerPath": "/usr/bin/gdb",
+        "setupCommands": [
+          { "text": "-enable-pretty-printing", "ignoreFailures": true }
+        ]
+      },
+      {
+        "name": "C/C++: already built program",
+        "type": "cppdbg",
+        "request": "launch",
+        "program": "${workspaceFolder}/${input:program}",
+        "cwd": "${workspaceFolder}",
+        "MIMode": "gdb",
+        "miDebuggerPath": "/usr/bin/gdb",
+        "setupCommands": [
+          { "text": "-enable-pretty-printing", "ignoreFailures": true }
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "id": "program",
+        "type": "promptString",
+        "description": "Program to debug, relative to the opened folder (build it with -g)"
+      }
+    ]
+  },
+  "workbench.statusBar.visible": false
+}

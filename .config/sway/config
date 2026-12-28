@@ -119,17 +119,15 @@ exec_always ~/.config/sway/scripts/zen-mode-listener
 # Swap focus between the tiling area and the floating area
 # bindsym $mod+space focus mode_toggle
 # Custom keymapping
-bindsym $mod+backslash workspace back_and_forth
+bindsym $mod+space workspace back_and_forth
 bindsym $mod+q exec ~/.config/waybar/scripts/power-menu.sh
 bindsym --locked XF86Explorer exec thunar
 bindsym $mod+s exec ~/.local/bin/toggle-ytm
-bindsym $mod+space exec "dunstctl close"
-# bindsym $mod+Shift+space exec "dunstctl close-all"
 bindsym $mod+Shift+grave exec "dunstctl history-pop"
 
 
 # color picker
-bindsym $mod+Shift+c exec ~/.local/bin/wl-color-picker clipboard
+bindsym $mod+Shift+c exec wl-color-picker clipboard
 
 # Resize: Win + right-drag (floating_modifier). The old Win+R "resize" mode was removed:
 # it silently swallowed every Win shortcut until Esc/Enter was pressed.
@@ -213,14 +211,11 @@ bindsym $mod+Shift+Space floating toggle
 exec waypaper --restore
 
 # Clipboard history (clipse): background listener records text and images
-exec ~/.local/bin/clipse -listen
+exec clipse -listen
 # Super+Shift+V: clipse TUI in a floating kitty window (kitty image previews)
 bindsym $mod+Shift+v exec ~/.local/bin/toggle-clipboard
 for_window [app_id="^clipse$"] floating enable, resize set 60 ppt 70 ppt, move position center
 
-# Window picker ($mod+/): fuzzy-find windows on the current workspace
-bindsym $mod+slash exec ~/.config/sway/scripts/window-picker
-for_window [app_id="^window-picker$"] floating enable, resize set 900 450, move position center, border none
 
 # Wi-Fi (wlctl) and Bluetooth (bluetui) TUIs, opened by clicking their waybar icons
 for_window [app_id="^(wifi|bluetooth)-tui$"] floating enable, resize set 80 ppt 85 ppt, move position center

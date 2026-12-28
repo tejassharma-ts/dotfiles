@@ -14,7 +14,7 @@ SOUND=/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga
 REPEAT=1
 
 # Presets shown in rofi: "<time> <label>", one per line.
-PRESETS='50m work
+PRESETS='50m focus
 30m break
 10m break'
 

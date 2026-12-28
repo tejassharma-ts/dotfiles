@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // gcc picks C or C++ from the file extension; -lstdc++ lets it link both
+      "label": "build current C/C++ file",
+      "type": "process",
+      "command": "/usr/bin/gcc",
+      "args": [
+        "-g", "-O0", "-Wall", "-Wextra",
+        "${file}",
+        "-o", "/tmp/vscode-debug-${fileBasenameNoExtension}",
+        "-lstdc++", "-lm"
+      ],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}
